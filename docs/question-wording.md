@@ -160,6 +160,11 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
 
+- **2026-11-28 real data (3-5 players per question):** matched: Michael Phelps 5 of 5, George Washington 5 of 5, London 3 of 3, cotton 3 of 5.
+  Off: Eminem q206 "Lose Yourself" 3, my streams-#1 "Without Me" 0 (fourth song question in a row where real players type the most ICONIC song, not the
+  most streamed: Thriller over Billie Jean, Bad Guy over Birds of a Feather, Hello over Someone Like You, Lose Yourself over Without Me). The Spotify-streams
+  rule is the owner's, so it stays, but the data is now consistent: flag this to the owner. Actress q212: Marilyn Monroe 2, my #1 Meryl Streep 0 (players
+  go for the most iconic name of all time); toy q210 was scattered (Lego, Mr. Potato Head, skateboard, teddy bear, one each).
 - **2026-11-27 real data (3-7 players per question):** matched: kangaroo 7 of 8, corn 6 of 7, jeans 4 of 5. Off: Adele q199 "Hello" 3, my streams-#1
   "Someone Like You" 1 (a third question in a row where players type the most iconic recent hit, not the most streamed one); Marvel villain q202 had
   Doctor Doom and Loki once each and my #1 Thanos 0; cartoon duo q205 "Batman and Robin" 3, my #1 Tom and Jerry 0 (players include live-action and
