@@ -227,4 +227,11 @@ export default {
   q224: "Name a maker of timepieces for the wrist, from pricey Swiss status symbols to cheap digital classics",
   q225: "Name a leisure pursuit people enjoy in their spare time for fun rather than money",
   q226: "Name a household of characters we welcome into our living rooms every week",
+  q227: "Name a track by the London-born disco-pop singer with a dark bob and Albanian roots (Spotify streams)",
+  q228: "Name a comic-relief buddy tagging along with a hero in a mouse-eared studio's animation",
+  q229: "Name a greasy or sugary treat sold along the midway of a summer carnival",
+  q230: "Name a cloak-and-dagger operative of fiction or history, trained to slip across borders unnoticed",
+  q231: "Name a first name that parents often choose for a newborn daughter",
+  q232: "Name a juicy edible that ripens in steamy, sun-drenched climes near the equator",
+  q233: "Name a televised contest where players answer questions or take risks for prizes",
 };
