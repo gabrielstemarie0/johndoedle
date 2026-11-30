@@ -650,6 +650,17 @@ function slideLine(chart, pct, ms) {
   });
 }
 const setStanding = (el, st) => { el.innerHTML = ""; el.append(document.createTextNode(`📊 You beat ${st.pct}% of players today`)); };
+// the big number that appears over the finished graph: the share of players you beat today
+function showBigPct(st, animate) {
+  const box = $("finale-car");
+  box.querySelector(".finale-pct")?.remove();
+  const el = document.createElement("div");
+  el.className = "finale-pct";
+  el.setAttribute("aria-hidden", "true");
+  el.innerHTML = `<b>${st.pct}%</b><small>of players beaten today</small>`;
+  box.append(el);
+  if (animate) { void el.offsetWidth; requestAnimationFrame(() => el.classList.add("show")); } else el.classList.add("show", "instant");
+}
 async function morphToGraph(st, animate = true) {
   const box = $("finale-car"), svg = $("finale-car-svg"), host = $("finale-chart"), status = $("finale-status");
   const chart = buildChart(host, st);
@@ -660,7 +671,7 @@ async function morphToGraph(st, animate = true) {
   host.classList.add("show"); // 2. it flattens into the road line while the graph rises out of it
   svg.classList.add("fading");
   $("finale-label").textContent = animate ? $("finale-label").textContent : $("finale-label").textContent;
-  if (!animate) { chart.setX(chart.target, st.pct); setStanding(status, st); return; }
+  if (!animate) { chart.setX(chart.target, st.pct); setStanding(status, st); showBigPct(st, false); return; }
   status.textContent = "📊 Where did you rank?";
   await sleep(1400); // let the morph finish
   sfx.whoosh(2);
@@ -668,6 +679,7 @@ async function morphToGraph(st, animate = true) {
   sfx.ding();
   host.classList.add("done");
   setStanding(status, st);
+  showBigPct(st, true);
   await sleep(1400);
 }
 
@@ -720,7 +732,7 @@ async function playFinale(fresh, dmg) {
 
   const standingPromise = loadStanding();
   finaleOn = true; syncHeaderButtons();
-  after.classList.add("pending");
+  after.classList.remove("pending"); // the rest of the end screen is there from the start; only the score card animates
   amt.textContent = "$0";
   $("finale-label").textContent = "Your score today";
   costEl.hidden = true; debtEl.hidden = true; carBox.hidden = true;

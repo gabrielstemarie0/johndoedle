@@ -640,3 +640,11 @@ main { padding-bottom: 24px; }
   .res-side > .shop-cta { margin: 0; }
   .res-board { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); padding: 24px; }
 }
+
+/* the share of players you beat, in big numbers over the finished graph */
+.finale-pct { position: absolute; left: 0; right: 0; top: 22%; text-align: center; pointer-events: none; opacity: 0; transform: scale(.6); transition: opacity .5s, transform .7s cubic-bezier(.2, 1.4, .4, 1); z-index: 2; }
+.finale-pct.show { opacity: 1; transform: none; }
+.finale-pct.instant { transition: none; }
+.finale-pct b { display: block; font: 900 clamp(46px, 11vw, 74px)/1 Georgia, "Times New Roman", serif; color: #fff; letter-spacing: -.02em; text-shadow: 0 3px 0 rgba(0, 0, 0, .25), 0 0 22px rgba(93, 255, 176, .55); }
+.finale-pct small { display: block; margin-top: 2px; font: 800 13px system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #dff8ea; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+@media (prefers-reduced-motion: reduce) { .finale-pct { transition: none; transform: none; } }
