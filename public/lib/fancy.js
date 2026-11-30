@@ -234,4 +234,11 @@ export default {
   q231: "Name a first name that parents often choose for a newborn daughter",
   q232: "Name a juicy edible that ripens in steamy, sun-drenched climes near the equator",
   q233: "Name a televised contest where players answer questions or take risks for prizes",
+  q234: "Name a track by the former boy-band heartthrob who went solo in feather boas and pearls (Spotify streams)",
+  q235: "Name a cherished custom that families repeat every December around the twenty-fifth",
+  q236: "Name a professional club in the land of stars and stripes, with fans in its colors",
+  q237: "Name a cartoon or costumed character that sells cereal, snacks or insurance on commercials",
+  q238: "Name a weathered wonder of stone left by a long-vanished civilization, drawing tourists from every continent",
+  q239: "Name a slithering, scaly limbless predator, venomous or constricting",
+  q240: "Name a celebrated couturier whose name hangs on labels and runways",
 };
