@@ -160,6 +160,11 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
 
+- **2026-11-29 real data (2-5 players per answer, small):** matched: Blinding Lights, Statue of Liberty, Goodnight Moon 2 of 3, cactus 4 of 5.
+  Off: airline q216 "American Airlines" 3, my #1 Delta 0 (for US players American Airlines is typed first: rank it above Delta); hairstyle q215 was
+  scattered (bangs 2, afro, bob, buzz cut, fade once each; my #1 ponytail 0); soccer club q219 scattered (Chelsea, City, United once each, Real Madrid
+  0). **Real list gap:** "the cat in the hat" (2 misses) on the children's book question: I left Dr. Seuss out because of an earlier Seuss question,
+  but players type Seuss books for ANY children's-book question. Never exclude a famous answer just because it was used in an earlier question; add it.
 - **2026-11-28 real data (3-5 players per question):** matched: Michael Phelps 5 of 5, George Washington 5 of 5, London 3 of 3, cotton 3 of 5.
   Off: Eminem q206 "Lose Yourself" 3, my streams-#1 "Without Me" 0 (fourth song question in a row where real players type the most ICONIC song, not the
   most streamed: Thriller over Billie Jean, Bad Guy over Birds of a Feather, Hello over Someone Like You, Lose Yourself over Without Me). The Spotify-streams
