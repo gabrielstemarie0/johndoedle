@@ -160,6 +160,14 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
 
+- **2026-11-30 real data (4-12 players per question; 4 of 7 first guesses off again):** (1) **Muppet (q223):** Elmo 7, Kermit 4 (my #1): the Sesame
+  Street puppets are what most players think of first for "a Jim Henson puppet", so for a Muppet list rank Elmo/Cookie Monster/Big Bird near the top, not
+  at position 25. (2) **Potato dish (q221):** mashed potatoes 6, french fries 2 (my #1): "for dinner" in the wording steered players to a dinner side.
+  (3) **Hotel (q222):** Marriott 5, Hilton 3 (my #1 Hilton): near tie, Marriott is typed first by travelers. (4) **Ariana Grande (q220):** "thank u,
+  next" 4, my streams-#1 "7 rings" 2: the fifth song question in a row where the most iconic hit beats the most-streamed one. Matched: Rolex 12 of 12,
+  reading 4 of 11 (golf 3), Simpsons tied with Griffins 2 each. Misses: "ring" (3, a partial "7 rings"), "family" (3, the category word), "hotel" (2),
+  and animals/relatives for the TV-family question (cat, dog, friend, mom, pet: players read "family" literally): for a TV question, name the medium in the
+  wording ("on the small screen").
 - **2026-11-29 real data (2-5 players per answer, small):** matched: Blinding Lights, Statue of Liberty, Goodnight Moon 2 of 3, cactus 4 of 5.
   Off: airline q216 "American Airlines" 3, my #1 Delta 0 (for US players American Airlines is typed first: rank it above Delta); hairstyle q215 was
   scattered (bangs 2, afro, bob, buzz cut, fade once each; my #1 ponytail 0); soccer club q219 scattered (Chelsea, City, United once each, Real Madrid
