@@ -241,4 +241,11 @@ export default {
   q238: "Name a weathered wonder of stone left by a long-vanished civilization, drawing tourists from every continent",
   q239: "Name a slithering, scaly limbless predator, venomous or constricting",
   q240: "Name a celebrated couturier whose name hangs on labels and runways",
+  q241: "Name a track by the Canadian pop star discovered on a video site as a teen (Spotify streams)",
+  q242: "Name a plundering sea-rover of legend or film, flying a skull-and-crossbones flag",
+  q243: "Name an attraction at the Florida resort with a castle, where guests wait in line for a thrill",
+  q244: "Name a municipality in the Lone Star State, from sprawling metros to dusty small towns",
+  q245: "Name a crowned head of history, from ancient rulers to royals of recent memory",
+  q246: "Name a handheld tool in a cook's drawer for stirring, flipping, slicing or scooping",
+  q247: "Name an item packed in a small box of supplies for cuts, scrapes and sprains",
 };
