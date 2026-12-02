@@ -833,7 +833,12 @@ function renderResults(fresh = false, dmg = 0) {
     const you = document.createElement("div");
     you.className = "row-you";
     you.textContent = a.raw ? `You said: ${a.raw}` : "No answer";
-    main.append(q, you);
+    const coded = document.createElement("details"); // the fancy wording the player actually saw, tucked away under the plain question
+    coded.className = "row-coded";
+    const cs = document.createElement("summary"); cs.textContent = "Show coded question";
+    const ct = document.createElement("p"); ct.textContent = shownText(question);
+    coded.append(cs, ct);
+    main.append(q, coded, you);
     const p = document.createElement("span");
     p.className = `row-pts lvl-${lvl.id}`;
     p.textContent = a.pts > 0 ? `${lvl.emoji} ${lvl.name} ${fmt(a.pts)}` : `💥 Crash $0`;
