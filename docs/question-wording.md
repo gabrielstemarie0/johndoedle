@@ -160,6 +160,13 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
 
+- **2026-12-01 real data (3-9 players per question; 4 of 7 first guesses off AND real list gaps):** (1) **Disney sidekick (q228): list gaps.** Goofy (5),
+  Minnie (3), Pluto (2), Winnie the Pooh/Winnie (2), Robin, Jerry were typed and rejected: "a mouse-eared studio" made players think of the classic Mickey
+  gang, so Goofy and Pluto belong on any Disney-character list, and a sidekick list must be broader than my first 55 names. (2) **Fair food (q229):** cotton
+  candy 6, funnel cake 1 (my #1): cotton candy was already on my list but at #3; "sugary treat" in the wording pulled players to cotton candy. (3) **Tropical
+  fruit (q232):** orange 6 (I had it near #50), pineapple 1: players do not treat "tropical" strictly; rank orange/banana/mango/pineapple/coconut near the top and
+  add strawberry. (4) **Girl's name (q231):** Emily 3, Emma 1 (my #1): spread across 7 names; a near-tie list of popular names has no clear #1, so avoid
+  "popular name" questions. (5) Matched: Jeopardy 5 of 9, James Bond 2 of 3. Misses: "spy" (3, the category word), "batman", "robin hood", "strawberry".
 - **2026-11-30 real data (4-12 players per question; 4 of 7 first guesses off again):** (1) **Muppet (q223):** Elmo 7, Kermit 4 (my #1): the Sesame
   Street puppets are what most players think of first for "a Jim Henson puppet", so for a Muppet list rank Elmo/Cookie Monster/Big Bird near the top, not
   at position 25. (2) **Potato dish (q221):** mashed potatoes 6, french fries 2 (my #1): "for dinner" in the wording steered players to a dinner side.
