@@ -248,4 +248,11 @@ export default {
   q245: "Name a crowned head of history, from ancient rulers to royals of recent memory",
   q246: "Name a handheld tool in a cook's drawer for stirring, flipping, slicing or scooping",
   q247: "Name an item packed in a small box of supplies for cuts, scrapes and sprains",
+  q248: "Name a track by the Barbadian superstar who built a beauty and lingerie empire (Spotify streams)",
+  q249: "Name a finishing flourish spooned, drizzled or sprinkled over a scoop in a tall glass",
+  q250: "Name a celebrated wordsmith whose books fill shelves, from the old classics to modern bestsellers",
+  q251: "Name an item that athletes swing, throw, wear or kick during a match or practice",
+  q252: "Name a meal item you might carry on a tray through a cafeteria line between classes",
+  q253: "Name a dish or treat laid out on the table for the twenty-fifth of December",
+  q254: "Name a municipality in the Golden State, from surf towns and film capitals to wine country",
 };
