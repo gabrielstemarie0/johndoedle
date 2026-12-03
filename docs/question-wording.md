@@ -160,6 +160,14 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
 
+- **2026-12-02 real data (worst day yet: 7 of 7 first guesses off; 3-12 players per question):** Harry Styles q234 Watermelon Sugar 4, As It Was 3;
+  Christmas tradition q235 opening presents 4, decorating the tree 3; sports team q236 scattered (Cowboys 2, Patriots 2, my #1 Yankees 0); brand mascot
+  q237 **Tony the Tiger 6**, my #1 Ronald McDonald 0; ancient site q238 Stonehenge 3, Pyramids 2; snake q239 **boa constrictor 4**, cobra 1; designer q240
+  **Gucci 4**, Coco Chanel 0. Pattern: the players are young and American and type what they SEE every day (cereal mascot, a luxury brand, a snake from a
+  zoo or a movie), not the textbook-famous classic. For brands, mascots and fashion rank the brand people actually meet today (Gucci, Tony the Tiger) first. Also
+  list gaps: "geico" (4) and "geico lizard" (2) should be aliases of the Geico gecko; "frosted flake", "tiger", "tony" (partials of Tony the Tiger) show people
+  want a one-word alias for famous mascots; "rattle snake" (2) was rejected although it is "rattlesnake" with a space (the game could ignore spaces when
+  matching: report to the owner); "snake" (6) and "christma" (3) were the category word and a typo.
 - **2026-12-01 real data (3-9 players per question; 4 of 7 first guesses off AND real list gaps):** (1) **Disney sidekick (q228): list gaps.** Goofy (5),
   Minnie (3), Pluto (2), Winnie the Pooh/Winnie (2), Robin, Jerry were typed and rejected: "a mouse-eared studio" made players think of the classic Mickey
   gang, so Goofy and Pluto belong on any Disney-character list, and a sidekick list must be broader than my first 55 names. (2) **Fair food (q229):** cotton
