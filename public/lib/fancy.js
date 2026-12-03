@@ -255,4 +255,11 @@ export default {
   q252: "Name a meal item you might carry on a tray through a cafeteria line between classes",
   q253: "Name a dish or treat laid out on the table for the twenty-fifth of December",
   q254: "Name a municipality in the Golden State, from surf towns and film capitals to wine country",
+  q255: "Name a track by the Compton-raised rapper who won a Pulitzer Prize for an album (Spotify streams)",
+  q256: "Name a seasoning or taste that coats a thin, crunchy fried slice sold in a bag",
+  q257: "Name a drawn serial that kids watched on Saturday mornings in the decade of dial-up internet",
+  q258: "Name a chart-topping vocalist from the decade of big hair, neon and cassette tapes",
+  q259: "Name a short rhyming verse that toddlers learn at bedtime and in a playgroup",
+  q260: "Name an order from the drive-thru chain with a Tex-Mex-inspired lineup and a chime for a logo",
+  q261: "Name an everyday item with no corners that rolls, spins or sits on a shelf",
 };
