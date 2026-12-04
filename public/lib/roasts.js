@@ -2,6 +2,7 @@
 // Days listed in ROASTS (written by the nightly task, one per day) win; any other day takes the next line of POOL,
 // so the lines keep changing even if a night is missed. Keep each line under 120 characters.
 export const ROASTS = {
+  "2026-12-04": "You're the 'new phone, who dis' of people: a reply that fits every conversation and starts none of them.",
   "2026-12-03": "You're the 'let me check my calendar' of people: you will absolutely be free, and absolutely not decide.",
   "2026-12-02": "You're the 'agree to disagree' of people: nobody argues with you, because there is nothing to push against.",
   "2026-12-01": "You're a Tuesday in human form: nobody dreads you, nobody celebrates you, everyone just gets through you.",

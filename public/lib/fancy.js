@@ -262,4 +262,11 @@ export default {
   q259: "Name a short rhyming verse that toddlers learn at bedtime and in a playgroup",
   q260: "Name an order from the drive-thru chain with a Tex-Mex-inspired lineup and a chime for a logo",
   q261: "Name an everyday item with no corners that rolls, spins or sits on a shelf",
+  q262: "Name a track by the ex-Disney Channel actress turned pop-rock singer who burst onto charts in 2021 (Spotify streams)",
+  q263: "Name an experience in the blocky online playground where kids role-play, trade and race through obstacle courses",
+  q264: "Name a treat people buy at the concession counter before a film begins",
+  q265: "Name a feature film made of drawings or computer-made figures rather than live actors",
+  q266: "Name a person who broadcasts gameplay live to fans, chatting while hitting the subscribe button",
+  q267: "Name a pastime tapped on a phone screen during a commute or a break",
+  q268: "Name a canned caffeine-and-sugar pick-me-up from a gas-station cooler",
 };
