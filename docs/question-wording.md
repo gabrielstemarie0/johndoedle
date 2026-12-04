@@ -160,6 +160,11 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
 
+- **2026-12-03 real data (4-11 players per question; 5 of 7 matched, a good day):** matched: Jack Sparrow 6 of 9, Space Mountain 4 of 8, Queen Elizabeth II
+  5 of 9, spatula/whisk tied 4 each, bandages 8 of 9 (so wording that says what the objects are FOR, like a first aid kit or a cook's drawer, works well).
+  Off: **Justin Bieber q241 "Baby" 9 of 9, my streams-#1 "Love Yourself" 0**: the clearest song result so far (six song questions in a row where the
+  iconic hit beats the most-streamed one; "Baby" is only #7 on Spotify). City in Texas q244: Dallas 6, my #1 Houston 0 (a typed-first city is the one people
+  hear about most, not the biggest). Misses: "ceaser" (2, Julius Caesar misspelled twice: the same two-mistake case as "ceaser salad") and "housewife" (2, noise).
 - **2026-12-02 real data (worst day yet: 7 of 7 first guesses off; 3-12 players per question):** Harry Styles q234 Watermelon Sugar 4, As It Was 3;
   Christmas tradition q235 opening presents 4, decorating the tree 3; sports team q236 scattered (Cowboys 2, Patriots 2, my #1 Yankees 0); brand mascot
   q237 **Tony the Tiger 6**, my #1 Ronald McDonald 0; ancient site q238 Stonehenge 3, Pyramids 2; snake q239 **boa constrictor 4**, cobra 1; designer q240
