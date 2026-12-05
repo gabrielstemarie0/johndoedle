@@ -269,4 +269,11 @@ export default {
   q266: "Name a person who broadcasts gameplay live to fans, chatting while hitting the subscribe button",
   q267: "Name a pastime tapped on a phone screen during a commute or a break",
   q268: "Name a canned caffeine-and-sugar pick-me-up from a gas-station cooler",
+  q269: "Name a track by the blonde pop singer who opened for Taylor Swift's record-breaking stadium run (Spotify streams)",
+  q270: "Name an order from the green-aproned cafe chain, from seasonal sips to blended creations",
+  q271: "Name something you order from the fast-food chain famed for closed Sundays and polite pleasantries",
+  q272: "Name a gridiron program that plays on Saturdays in front of a stadium full of students and alumni",
+  q273: "Name a style of athletic footwear that kids line up outside shops to buy",
+  q274: "Name a ring of dense, boiled-then-baked dough in a deli bag, topped with seeds or spices",
+  q275: "Name something tossed in a handbag that you reach for when you leave home",
 };
