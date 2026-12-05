@@ -160,6 +160,11 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
 
+- **2026-12-04 real data (5-27 players per question; 3 of 7 first guesses matched):** matched: J.K. Rowling 7 of 12, Los Angeles 10 of 15, ball and bat tied
+  at 7 each. Off: **Rihanna q248 "Umbrella" 4, my streams-#1 "We Found Love" 1** (eighth song question in a row where the most iconic hit beats the
+  most-streamed one); sundae topping q249 **sprinkles 9**, my #1 hot fudge 1; school lunch q252 **hamburger 6**, pizza 2 (my #1); Christmas food q253 **sugar
+  cookies 8**, ham 6 (my #1). Pattern: for everyday-food lists the easiest, most kid-familiar item is typed first (sprinkles, hamburger, cookies), not the
+  classic restaurant item. Misses: "single ladie" (2, a Beyonce song typed for Rihanna), "chocolate" and "chicken" (2 each, partials).
 - **2026-12-03 real data (4-11 players per question; 5 of 7 matched, a good day):** matched: Jack Sparrow 6 of 9, Space Mountain 4 of 8, Queen Elizabeth II
   5 of 9, spatula/whisk tied 4 each, bandages 8 of 9 (so wording that says what the objects are FOR, like a first aid kit or a cook's drawer, works well).
   Off: **Justin Bieber q241 "Baby" 9 of 9, my streams-#1 "Love Yourself" 0**: the clearest song result so far (six song questions in a row where the
