@@ -276,4 +276,11 @@ export default {
   q273: "Name a style of athletic footwear that kids line up outside shops to buy",
   q274: "Name a ring of dense, boiled-then-baked dough in a deli bag, topped with seeds or spices",
   q275: "Name something tossed in a handbag that you reach for when you leave home",
+  q276: "Name a track by the feline-named rap-pop star who went viral in 2018 with a cow-themed hit (Spotify streams)",
+  q277: "Name a field of study a student declares at university, hoping it leads to a career",
+  q278: "Name a moniker that owners shout at the park for a tail-wagging companion",
+  q279: "Name the spouse of a US head of state who lived in the executive mansion and hosted its galas",
+  q280: "Name a shop with a storefront on the indoor shopping center's two floors, near the food court",
+  q281: "Name a robed, staff-wielding conjurer of page and screen, famed for spells and pointed hats",
+  q282: "Name a creature that roams free in the forests, plains and deserts of the land of fifty stars and the Rockies",
 };
