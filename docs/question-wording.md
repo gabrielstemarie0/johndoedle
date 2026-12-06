@@ -160,6 +160,11 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
 
+- **2026-12-05 real data (2-7 players per question, small):** matched: barbecue chip 3 of 5, Twinkle Twinkle 2 of 5, ball 3 of 4. Off: Kendrick q255
+  "humble" 2 (my streams-#1 "all the stars" 0, ninth iconic-beats-streamed song in a row); 90s cartoon q257 SpongeBob 2 (my #1 Rugrats 0: SpongeBob started in
+  1999 and is the cartoon young players know best, so rank the cartoon still on screen above the "classic" one); 80s singer q258 Madonna 3, Michael Jackson 1
+  (my #1: with a decade named, players type the decade's queen/king of pop who is still famous, here Madonna); Taco Bell q260 "soft taco" 3, Crunchwrap 2
+  (the plain item beats the signature one). Misses: "salt" (3, a chip flavor, add it as an alias of "salted") and "flinstone" (2, a 60s show, noise).
 - **2026-12-04 real data (5-27 players per question; 3 of 7 first guesses matched):** matched: J.K. Rowling 7 of 12, Los Angeles 10 of 15, ball and bat tied
   at 7 each. Off: **Rihanna q248 "Umbrella" 4, my streams-#1 "We Found Love" 1** (eighth song question in a row where the most iconic hit beats the
   most-streamed one); sundae topping q249 **sprinkles 9**, my #1 hot fudge 1; school lunch q252 **hamburger 6**, pizza 2 (my #1); Christmas food q253 **sugar
