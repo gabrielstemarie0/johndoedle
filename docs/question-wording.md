@@ -160,6 +160,12 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
 
+- **2026-12-06 real data (3-6 players per question; the best day so far, 5 of 7 matched):** matched: "drivers license" 3 of 3 (so a streams-#1 CAN match
+  when the biggest hit is also the iconic one), popcorn 5 of 7, Toy Story 2 of 5, **Kai Cenat 3 of 7 (ranking the current streamer first worked, as
+  with MrBeast)**, Red Bull tied with Monster at 3 each. Scattered: Roblox games (Blox Fruits, Jailbreak, Murder Mystery 2 and Tower of Hell once each; my #1
+  Adopt Me 0) and mobile games (TikTok 2, Block Blast, Clash of Clans... my #1 Candy Crush 0). Rule of thumb that held for 2 nights: for things kids use
+  today (streamers, snacks, drinks, games) choose what a US teenager sees daily; for older categories keep the all-time name. Misses: "instagram" (2, an app
+  but not a game: noise).
 - **2026-12-05 real data (2-7 players per question, small):** matched: barbecue chip 3 of 5, Twinkle Twinkle 2 of 5, ball 3 of 4. Off: Kendrick q255
   "humble" 2 (my streams-#1 "all the stars" 0, ninth iconic-beats-streamed song in a row); 90s cartoon q257 SpongeBob 2 (my #1 Rugrats 0: SpongeBob started in
   1999 and is the cartoon young players know best, so rank the cartoon still on screen above the "classic" one); 80s singer q258 Madonna 3, Michael Jackson 1
