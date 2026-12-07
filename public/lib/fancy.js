@@ -283,4 +283,11 @@ export default {
   q280: "Name a shop with a storefront on the indoor shopping center's two floors, near the food court",
   q281: "Name a robed, staff-wielding conjurer of page and screen, famed for spells and pointed hats",
   q282: "Name a creature that roams free in the forests, plains and deserts of the land of fifty stars and the Rockies",
+  q283: "Name a track by the Houston rapper behind a famed fast-food meal and an abandoned-park festival (Spotify streams)",
+  q284: "Name a busy hub of runways, terminals and baggage claims that travelers cross by plane",
+  q285: "Name a title for the hybrid console you can dock to a television or carry in your hands",
+  q286: "Name a posture held in a quiet studio class on a rolled-out mat while breathing deeply",
+  q287: "Name a program on the streaming platform owned by the studio of princesses and lightsabers",
+  q288: "Name a famous sight a tourist photographs along the grassy strip in the seat of federal government",
+  q289: "Name an activity families enjoy when flurries pile up and the roads and classrooms shut down",
 };
