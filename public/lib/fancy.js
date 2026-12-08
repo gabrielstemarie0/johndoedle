@@ -290,4 +290,11 @@ export default {
   q287: "Name a program on the streaming platform owned by the studio of princesses and lightsabers",
   q288: "Name a famous sight a tourist photographs along the grassy strip in the seat of federal government",
   q289: "Name an activity families enjoy when flurries pile up and the roads and classrooms shut down",
+  q290: "Name a track by the face-tattooed Texas crooner-rapper with a country-collab album (Spotify streams)",
+  q291: "Name something you grab from the orange-and-pink drive-thru famed for its morning caffeine",
+  q292: "Name a home ground with bright lights and roaring stands, where fans in the land of fifty stars cheer a squad",
+  q293: "Name a nightly TV personality who interviews celebrities, tells jokes and chats from behind a desk",
+  q294: "Name a maker of creamy scoops and bars sold in pints and tubs at the supermarket",
+  q295: "Name a snowy getaway with chairlifts, powder runs and lodges, in the US or abroad",
+  q296: "Name a thing that rolls along on circular parts attached to an axle",
 };
