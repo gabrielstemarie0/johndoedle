@@ -160,6 +160,12 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
 
+- **2026-12-07 real data (8-14 players per question; 4 of 7 matched or tied, with most answers on the list):** matched: Espresso 6 of 10 (streams #1 =
+  typed #1 again, a song by a very current artist), chicken sandwich 11 of 12, Alabama 6 of 11. Tie: Starbucks caramel frappuccino 3 = latte 3, pumpkin spice
+  2. Off: sneaker q273 **Air Jordan 1 12 of 12** (my #1 Air Force 1 had 0: for a sneaker "model" question, players type the Jordan first); bagel q274
+  **everything 4**, plain 1 (the most typed bagel is "everything", not "plain"); purse q275 **keys 8**, wallet 1 (the item you grab on the way out the door
+  beats the item you carry: the wording said "reach for when you leave home", which pushed players to keys). Misses: "nike" (6, the brand typed instead of
+  a model: say "a model, not a brand" in the wording), "football" (2) and "munchkin" (2, a Dunkin' item typed on the bagel question).
 - **2026-12-06 real data (3-6 players per question; the best day so far, 5 of 7 matched):** matched: "drivers license" 3 of 3 (so a streams-#1 CAN match
   when the biggest hit is also the iconic one), popcorn 5 of 7, Toy Story 2 of 5, **Kai Cenat 3 of 7 (ranking the current streamer first worked, as
   with MrBeast)**, Red Bull tied with Monster at 3 each. Scattered: Roblox games (Blox Fruits, Jailbreak, Murder Mystery 2 and Tower of Hell once each; my #1
