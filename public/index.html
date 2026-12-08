@@ -186,6 +186,20 @@
     </div>
   </dialog>
 
+  <!-- Streak freeze: trade in loose puzzle pieces to keep a streak after one missed day (once per streak) -->
+  <dialog id="freeze-dialog" class="modal" aria-labelledby="freeze-title">
+    <div class="modal-body debt-body">
+      <div class="debt-face" aria-hidden="true">&#129482;</div>
+      <h2 id="freeze-title"></h2>
+      <p id="freeze-body"></p>
+      <div class="freeze-btns">
+        <button class="btn primary" id="freeze-yes" type="button"></button>
+        <button class="btn" id="freeze-no" type="button">Let the streak go</button>
+        <button class="btn primary" id="freeze-ok" type="button" hidden onclick="this.closest('dialog').close()">OK</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Debt: the one-time warning, and the "thank you for your donation" notice when a car is taken -->
   <dialog id="debt-dialog" class="modal" aria-labelledby="debt-title">
     <div class="modal-body debt-body">

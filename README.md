@@ -141,10 +141,13 @@ player sends for a day is the one kept. Until many people play, the real scores 
 distribution (`public/lib/standing.js`), and the screen says so.
 
 **Streak rewards.** Finish a game and come back the next day (a one-day streak doesn't count) and the day starts with two
-rewards: a **cash bonus** on that day's earnings (+10% on day 2, +5% more each day, up to +50%) and a **mystery box**. A box
+rewards: a **cash bonus** on that day's earnings (+10% on day 2, then +5% more every day with no cap: day 10 is +50%, day 100 is +500%) and a **mystery box**. A box
 holds one puzzle piece of a random *level*, not of a particular car; put it toward any car of that level in the shop. The
 pricier a level's cars, the rarer its pieces: Alien 50%, Stranger 28%, Neighbor 14%, Average Joe 6%, John Doe 2%. Miss a day
-and the streak (and the bonus) resets.
+and the streak (and the bonus) resets, with one exception: **streak freeze.** If you miss exactly one day of a real streak
+(2+ days), a popup offers to trade in ALL your loose puzzle pieces (pieces already put into a car are safe) to keep the streak.
+It only works once per streak, and not at all with no loose pieces; missing two days, or using the freeze a second time in
+the same streak, ends the streak.
 
 Cash is derived from every game saved in this browser (lifetime earnings minus what you've spent), so it can't
 double count. It lives in `localStorage` only: it doesn't follow you to another device or browser, and anyone who

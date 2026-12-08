@@ -396,6 +396,7 @@ function finish() {
     const yesterday = prevDay(day);
     const s = state.streak;
     if (s.last !== day) {
+      if (s.last !== yesterday) s.froze = false; // a fresh streak gets its own one-time freeze
       s.count = s.last === yesterday ? s.count + 1 : 1;
       s.best = Math.max(s.best, s.count);
       s.last = day;
@@ -914,6 +915,7 @@ function renderResultsSide() {
   t.textContent = next >= 2
     ? `Come back tomorrow: your day starts with +${streakPct(next)}% on that day's earnings and a mystery box.`
     : "Play two days in a row to start a streak: a cash bonus and a mystery box every day.";
+  if (cur && state.streak.froze) t.textContent += " 🧊 Your one streak freeze is used up on this streak.";
   box.append(h, t);
   const st = computeStats();
   // personal leaderboard: today's score against every earlier finished day in this browser
@@ -1132,7 +1134,7 @@ function usePiece(car) {
 
 // ---------- daily streak reward ----------
 // Finish yesterday's game (so you are on a 2+ day run) and today starts with a cash bonus plus a mystery box.
-const streakPct = (n) => Math.min(50, n * 5); // 2 days: +10%, then +5% a day up to +50%
+const streakPct = (n) => n * 5; // 2 days: +10%, then +5% more every day, no cap (Dec 2026: the old +50% cap made the later cars take years)
 function grantDailyReward() {
   if (today.reward || today.done) return;
   const yesterday = prevDay(day);
@@ -1431,6 +1433,43 @@ function maybeWarnAboutDebt() { // the very first time cash goes negative
   showDebtDialog("💸", "You owe money", `If you don't pay it off in the next week, your car will be taken as collateral.${note} Get your cash back above $0 by ${due}.`);
 }
 
+// ---------- streak freeze ----------
+// Miss exactly ONE day of a real streak (2+ days) and you may trade in ALL your loose puzzle pieces to keep it. Once per streak:
+// after a freeze, the streak has to end and restart before another freeze is available. Pieces already put into a car stay put.
+const loosePieces = () => LEVEL_ORDER.reduce((n, l) => n + (state.wallet.pieces[l] || 0), 0);
+function missedExactlyOneDay() {
+  const st = state.streak;
+  return !today.done && !today.reward && today.answers.length === 0 && st.count >= 2 && st.last === prevDay(prevDay(day));
+}
+function applyStreakFreeze() {
+  state.wallet.pieces = zeroPieces();
+  state.streak.last = prevDay(day); // the missed day counts as played; the streak number stays where it was
+  state.streak.froze = true;
+  save();
+  grantDailyReward();
+  updateStreak();
+  renderReward();
+  renderWallet();
+}
+function offerStreakFreeze() {
+  if (!missedExactlyOneDay() || state.streak.declinedOn === day) return;
+  const st = state.streak, n = loosePieces();
+  const dlg = $("freeze-dialog"), yes = $("freeze-yes"), no = $("freeze-no"), ok = $("freeze-ok");
+  const can = !st.froze && n > 0;
+  $("freeze-title").textContent = can ? `Save your ${st.count}-day streak?` : `Your ${st.count}-day streak ended`;
+  $("freeze-body").textContent = can
+    ? `You missed yesterday. Trade in all ${n} of your loose puzzle piece${n === 1 ? "" : "s"} to freeze your streak for that day and keep it going. You can only do this once per streak.`
+    : st.froze
+      ? "You missed yesterday, and you already used your one streak freeze on this streak, so it starts over today."
+      : "You missed yesterday and have no loose puzzle pieces to trade in, so your streak starts over today. Open mystery boxes and keep a few pieces on hand to save a streak next time.";
+  yes.hidden = no.hidden = !can; ok.hidden = can;
+  yes.textContent = `Trade in ${n} piece${n === 1 ? "" : "s"} and keep my streak`;
+  yes.onclick = () => { dlg.close(); applyStreakFreeze(); };
+  no.onclick = () => { state.streak.declinedOn = day; save(); dlg.close(); };
+  dlg.addEventListener("cancel", (e) => e.preventDefault()); // answer the question first
+  openDialog(dlg);
+}
+
 if (resetNotice) { const n = $("reset-notice"); n.hidden = false; n.textContent = "Today's game was reset so everyone can play it again with the new features. Your cars and cash from earlier days are untouched."; }
 applyPlanet();
 const seized = syncDebt();
@@ -1440,6 +1479,7 @@ updateStreak();
 renderWallet();
 renderReward();
 syncRepair();
+offerStreakFreeze();
 if (seized) showDebtDialog("😊", "Thank you for your donation!", `We are now equal. We took your ${seized.sold.name}, your most valuable car, to cover what you owed, and your balance is back to $0. ${seized.wasDriving ? `You're back in your ${seized.back.name}.` : `You're still driving your ${seized.back.name}.`}`);
 else maybeWarnAboutDebt();
 $("intro-day").textContent = `Game #${gameNo} · ${new Date(day + "T00:00:00Z").toLocaleDateString(undefined, { month: "long", day: "numeric", timeZone: "UTC" })}${state.planet > 1 ? ` · 🪐 ${planetInfo(state.planet).name}` : ""}`;
