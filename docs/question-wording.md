@@ -160,6 +160,11 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
 
+- **2026-12-08 real data (5-20 players per question; 3 matched):** matched: college major business 10 of 15, First Lady Michelle Obama 11 of 13, wizard Harry
+  Potter 7 of 11. Off: Doja Cat q276 **"Say So" 3** (my streams-#1 Kiss Me More 0; "Say So" is the hit everyone knows); **dog name q278: wording
+  "a moniker that owners shout at the park" made players type dog COMMANDS** (sit 4, fetch 3, come 2, jump 2, woof 2, dog 4, go 2) and only Buddy 5 and
+  Molly 1 were names: never say "shout" or "call out" for a names question, say "a name given to a puppy"; mall store q280 scattered (Foot Locker 3, no
+  repeat of my #1 Hollister); wild animal q282 black bear 3, deer 2 (my #1), bald eagle/bison/wolf 2 each (a wide-open list with no clear #1).
 - **2026-12-07 real data (8-14 players per question; 4 of 7 matched or tied, with most answers on the list):** matched: Espresso 6 of 10 (streams #1 =
   typed #1 again, a song by a very current artist), chicken sandwich 11 of 12, Alabama 6 of 11. Tie: Starbucks caramel frappuccino 3 = latte 3, pumpkin spice
   2. Off: sneaker q273 **Air Jordan 1 12 of 12** (my #1 Air Force 1 had 0: for a sneaker "model" question, players type the Jordan first); bagel q274
