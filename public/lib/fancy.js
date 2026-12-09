@@ -297,4 +297,11 @@ export default {
   q294: "Name a maker of creamy scoops and bars sold in pints and tubs at the supermarket",
   q295: "Name a snowy getaway with chairlifts, powder runs and lodges, in the US or abroad",
   q296: "Name a thing that rolls along on circular parts attached to an axle",
+  q297: "Name a track by the pop provocateur who once wore a dress made of raw beef (Spotify streams)",
+  q298: "Name a counter-service eatery where you order on a tray line and watch your bowl or wrap get built",
+  q299: "Name a combatant in the Nintendo crossover brawl where everyone battles to knock rivals off the stage",
+  q300: "Name a made-for-TV film from the castle-logo network starring young idols and singing numbers",
+  q301: "Name a roadside business with a convenience store where drivers fill up their tanks",
+  q302: "Name an attraction at a traveling fairground that twirls or soars and costs a ticket",
+  q303: "Name a hardwood program that fills a field house during March and chases a championship banner",
 };
