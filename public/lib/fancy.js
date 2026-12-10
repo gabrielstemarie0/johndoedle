@@ -304,4 +304,11 @@ export default {
   q301: "Name a roadside business with a convenience store where drivers fill up their tanks",
   q302: "Name an attraction at a traveling fairground that twirls or soars and costs a ticket",
   q303: "Name a hardwood program that fills a field house during March and chases a championship banner",
+  q304: "Name a track by the St. Louis-born R&B singer-songwriter on the Top Dawg Entertainment label (Spotify streams)",
+  q305: "Name something shoppers haul out in bulk from a members-only warehouse",
+  q306: "Name something you craft or hold in the blocky survival sandbox full of creepers",
+  q307: "Name a short-video celebrity with millions of followers who dances, lip-syncs or pranks on a phone app",
+  q308: "Name a maker of the book bags that kids sling over both shoulders for school",
+  q309: "Name a municipality in the Sunshine State, from sandy resorts to amusement-ride hubs",
+  q310: "Name a resident of the undersea pineapple town in a yellow cartoon about a fry cook",
 };
