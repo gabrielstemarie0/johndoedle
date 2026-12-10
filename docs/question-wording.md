@@ -160,6 +160,13 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
 
+- **2026-12-09 real data (6-13 players per question; 2 matched):** matched: Mario Kart 2 of 4 (but see below), downward dog 6 of 9. Off: Travis Scott q283
+  **"Sicko Mode" 5**, my streams-#1 Goosebumps 1 (eleventh iconic-beats-streamed song question); airport q284 **JFK 8**, LAX 2 (the most typed airport
+  is the one New Yorkers and movies use); DC landmark q288 **Washington Monument 5**, White House 2 (my "grassy strip" wording pointed to the Mall's
+  monuments, away from the White House); snow day q289 **sledding 5**, my #1 build a snowman 0. **Switch game q285: wording flaw again:** "title for the hybrid console"
+  made players type CONSOLES (switch 4, nintendo switch 3, xbox 3, wii 2, remote 2): for a game question never mention the machine in a way that is itself an
+  answer; say "a game". **List gap:** "star war" (2) on the Disney+ question: Star Wars (the franchise) should be an alias of the Star Wars shows; also
+  "jessie" (2) is a Disney Channel show (noise) and "astro world" (2) an album, not a song.
 - **2026-12-08 real data (5-20 players per question; 3 matched):** matched: college major business 10 of 15, First Lady Michelle Obama 11 of 13, wizard Harry
   Potter 7 of 11. Off: Doja Cat q276 **"Say So" 3** (my streams-#1 Kiss Me More 0; "Say So" is the hit everyone knows); **dog name q278: wording
   "a moniker that owners shout at the park" made players type dog COMMANDS** (sit 4, fetch 3, come 2, jump 2, woof 2, dog 4, go 2) and only Buddy 5 and
