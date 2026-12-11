@@ -311,4 +311,11 @@ export default {
   q308: "Name a maker of the book bags that kids sling over both shoulders for school",
   q309: "Name a municipality in the Sunshine State, from sandy resorts to amusement-ride hubs",
   q310: "Name a resident of the undersea pineapple town in a yellow cartoon about a fry cook",
+  q311: "Name a track by the Houston-born megastar whose fans are called the Beyhive (Spotify streams)",
+  q312: "Name an item hung, strung or propped around the home to make it look festive in late December",
+  q313: "Name a goodie tucked into the knitted holiday footwear hanging by the fireplace on December twenty-fifth",
+  q314: "Name something whose color matches fresh lawns and grassy hills",
+  q315: "Name something you spot when people gather to celebrate someone's trip around the sun",
+  q316: "Name an animated series from the channel with a checkerboard logo and a name that says it all",
+  q317: "Name a way families pass the hours stuck in a vehicle while journeying across the country",
 };
