@@ -318,4 +318,11 @@ export default {
   q315: "Name something you spot when people gather to celebrate someone's trip around the sun",
   q316: "Name an animated series from the channel with a checkerboard logo and a name that says it all",
   q317: "Name a way families pass the hours stuck in a vehicle while journeying across the country",
+  q318: "Name a track by the Hawaiian-born showman behind a producer's brass-heavy dance anthem (Spotify streams)",
+  q319: "Name a power-up snagged from a floating rainbow cube during a mustachioed plumber's wheeled contest",
+  q320: "Name a club from the thirty-franchise circuit whose champions hoist a trophy named for a former commissioner",
+  q321: "Name a franchise from the thirty-two-club circuit whose champions hoist the Vince Lombardi trophy",
+  q322: "Name a banner under which a Danish toymaker groups its interlocking plastic sets for builders",
+  q323: "Name a variety of round Italian flatbread served hot from a brick oven with toppings",
+  q324: "Name a corporation born in a valley famed for chips and startups",
 };
