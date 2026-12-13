@@ -325,4 +325,11 @@ export default {
   q322: "Name a banner under which a Danish toymaker groups its interlocking plastic sets for builders",
   q323: "Name a variety of round Italian flatbread served hot from a brick oven with toppings",
   q324: "Name a corporation born in a valley famed for chips and startups",
+  q325: "Name a track by the pop star whose Super Bowl halftime show gave fans a viral Left Shark (Spotify streams)",
+  q326: "Name a named spot on the map of a free-to-play shooter where a floating bus drops a hundred players",
+  q327: "Name a piece of an automobile that a mechanic might swap during a repair visit",
+  q328: "Name a deep thinker remembered for tackling life's biggest questions about existence and ethics",
+  q329: "Name an organization that schedules a season of matches and crowns a winner each year",
+  q330: "Name a preloaded tool on a pocket touchscreen gadget that works before you download anything",
+  q331: "Name a film starring the twice-honored Oscar winner famed as Hollywood's regular guy and America's dad",
 };
