@@ -332,4 +332,11 @@ export default {
   q329: "Name an organization that schedules a season of matches and crowns a winner each year",
   q330: "Name a preloaded tool on a pocket touchscreen gadget that works before you download anything",
   q331: "Name a film starring the twice-honored Oscar winner famed as Hollywood's regular guy and America's dad",
+  q332: "Name a track by the band whose frontman coached contestants on a televised singing contest (Spotify streams)",
+  q333: "Name a trendy expression kids toss around in group chats and school hallways",
+  q334: "Name something you'd find stashed in the cluttered bay attached to a suburban house",
+  q335: "Name a daring traveler who has orbited the planet or strolled on the Moon",
+  q336: "Name a drama penned by the Elizabethan playwright born in Stratford",
+  q337: "Name a contraption in a place where people pay monthly to sweat and lift",
+  q338: "Name something set out in October to make a home look creepy for trick-or-treaters",
 };
