@@ -339,4 +339,11 @@ export default {
   q336: "Name a drama penned by the Elizabethan playwright born in Stratford",
   q337: "Name a contraption in a place where people pay monthly to sweat and lift",
   q338: "Name something set out in October to make a home look creepy for trick-or-treaters",
+  q339: "Name a track by the Las Vegas rock band whose frontman is Dan Reynolds (Spotify streams)",
+  q340: "Name an imaginary realm or village dreamed up by a novelist or screenwriter",
+  q341: "Name a rigid white structure inside you that props up the flesh and shields vital organs",
+  q342: "Name something you'd find in the private room down the hallway where nightwear is kept",
+  q343: "Name something you can spot by looking straight up on a clear day",
+  q344: "Name a risky outdoor pastime that thrill-seekers chase for the adrenaline",
+  q345: "Name a label on the jugs and bottles under the sink that promise to wipe away germs and grime",
 };
