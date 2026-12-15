@@ -618,12 +618,14 @@ main { padding-bottom: 24px; }
 
 /* ===== header in one ordered row (Nov 19, 2026): Return to Station Originals (left), the sign (centre), cash and buttons (right).
    On a phone: the return link on its own row, then the sign (left) and the buttons (right). ===== */
-.top { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "back back" "brand chips"; align-items: center; row-gap: 10px; }
-.top .ds-back { grid-area: back; justify-self: start; }
+.top { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "brand chips"; align-items: center; row-gap: 10px; }
+/* Return to Station Originals sits in the very top-left corner of the page (Dec 14, 2026) */
+.top .ds-back { position: absolute; top: 8px; left: 8px; z-index: 6; }
+.top { position: static; padding-top: 56px; }
 .top .brand { grid-area: brand; justify-self: start; }
 .top .chips { grid-area: chips; justify-self: end; }
 @media (min-width: 820px) {
-  .top { grid-template-columns: 1fr auto 1fr; grid-template-areas: "back brand chips"; max-width: 760px; row-gap: 0; }
+  .top { grid-template-columns: 1fr auto 1fr; grid-template-areas: ". brand chips"; max-width: 760px; row-gap: 0; padding-top: 16px; }
   .top .brand { justify-self: center; }
   body.on-results .top { max-width: 1160px; }
 }
