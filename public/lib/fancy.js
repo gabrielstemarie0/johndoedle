@@ -346,4 +346,11 @@ export default {
   q343: "Name something you can spot by looking straight up on a clear day",
   q344: "Name a risky outdoor pastime that thrill-seekers chase for the adrenaline",
   q345: "Name a label on the jugs and bottles under the sink that promise to wipe away germs and grime",
+  q346: "Name a track by the singer who led a double life as a blonde-wigged teen TV sensation (Spotify streams)",
+  q347: "Name a vow folks declare for themselves when the calendar flips in midwinter",
+  q348: "Name something dressed in the hue found between green and violet on a rainbow",
+  q349: "Name an outing two people might choose to test for chemistry when romance is brand new",
+  q350: "Name a creature that lives under a dense canopy of steamy jungle",
+  q351: "Name an activity enjoyed beside glowing embers in the wilderness after sunset",
+  q352: "Name an activity that pals enjoy when camping out indoors in someone's home",
 };
