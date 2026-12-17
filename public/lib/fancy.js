@@ -353,4 +353,11 @@ export default {
   q350: "Name a creature that lives under a dense canopy of steamy jungle",
   q351: "Name an activity enjoyed beside glowing embers in the wilderness after sunset",
   q352: "Name an activity that pals enjoy when camping out indoors in someone's home",
+  q353: "Name a track by the singer who played a spell-casting teen on a Disney Channel sitcom (Spotify streams)",
+  q354: "Name a resident or monster from the 1980s Indiana-set Netflix hit about an alternate dimension",
+  q355: "Name a licensed healer who specializes in one branch of medicine",
+  q356: "Name a label whose lipsticks, mascaras and foundations crowd a vanity table",
+  q357: "Name something folks like to enjoy when Saturday and Sunday roll around",
+  q358: "Name an eatery brand with hundreds of branches where servers bring your meal to the table and tipping is expected",
+  q359: "Name something that goes in the blue bin instead of the trash",
 };
