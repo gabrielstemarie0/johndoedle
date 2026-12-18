@@ -360,4 +360,11 @@ export default {
   q357: "Name something folks like to enjoy when Saturday and Sunday roll around",
   q358: "Name an eatery brand with hundreds of branches where servers bring your meal to the table and tipping is expected",
   q359: "Name something that goes in the blue bin instead of the trash",
+  q360: "Name a track by the California nu-metal band behind the album Hybrid Theory (Spotify streams)",
+  q361: "Name a present exchanged with a sweetheart in mid-February",
+  q362: "Name a thing tied to the celebration that ends a long stretch of fasting and penance",
+  q363: "Name an item tucked inside the billfold in your back pocket",
+  q364: "Name a performer who first became a household name on a kid-focused cable network owned by the House of Mouse",
+  q365: "Name a recess pastime that needs nothing but friends and a patch of blacktop",
+  q366: "Name a section of a dwelling separated by walls and a door",
 };
