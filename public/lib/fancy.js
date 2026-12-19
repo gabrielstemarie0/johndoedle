@@ -367,4 +367,11 @@ export default {
   q364: "Name a performer who first became a household name on a kid-focused cable network owned by the House of Mouse",
   q365: "Name a recess pastime that needs nothing but friends and a patch of blacktop",
   q366: "Name a section of a dwelling separated by walls and a door",
+  q367: "Name a track by the grunge trio whose 1991 album cover showed a baby swimming after a dollar (Spotify streams)",
+  q368: "Name a foe of the cowled billionaire vigilante who prowls a rain-slicked city of gargoyles",
+  q369: "Name an order from the corner kitchen that arrives in a wire-handled carton with chopsticks",
+  q370: "Name an immortal night-dweller who sleeps in a coffin and shuns garlic",
+  q371: "Name a gadget that begs for an outlet when its energy runs low",
+  q372: "Name a model of cargo-bed hauler with a tailgate, built by Detroit's big three or their rivals",
+  q373: "Name a sparkling adornment that people wear to dress up an outfit",
 };
