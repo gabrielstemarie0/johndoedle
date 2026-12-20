@@ -374,4 +374,11 @@ export default {
   q371: "Name a gadget that begs for an outlet when its energy runs low",
   q372: "Name a model of cargo-bed hauler with a tailgate, built by Detroit's big three or their rivals",
   q373: "Name a sparkling adornment that people wear to dress up an outfit",
+  q374: "Name a track by the British-American band behind the 1977 album Rumours (Spotify streams)",
+  q375: "Name a beeping, whirring mechanical character from sci-fi screens and toy shelves",
+  q376: "Name something that shows up when neighbors gather outdoors for a summer feast over open flames",
+  q377: "Name a denomination you might swap at an airport kiosk before a trip abroad",
+  q378: "Name a tangy or rich liquid topper poured over a bowl of lettuce",
+  q379: "Name a fighter from the anime saga of seven glowing orbs and energy blasts",
+  q380: "Name a see-through specter that drifts through attics and old mansions",
 };
