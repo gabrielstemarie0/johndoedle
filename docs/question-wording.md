@@ -91,7 +91,7 @@ list it is, but it never turns a newer name into the #1 just because it is newer
 
 ## Typos are handled by the game; the nightly misses report (Nov 16, 2026)
 
-- **Do not add misspellings as aliases.** The game accepts swapped letters, one mistake (4+ letters) and two mistakes (7+ letters), as long
+- **Do not add misspellings as aliases.** The game accepts swapped letters, one mistake (4-5 letters) and two mistakes (6+ letters; changed from 7+ on Dec 21, 2026 so "ceaser" counts for Caesar), as long
   as one listed answer is clearly the closest ("morroco" counts as Morocco). Add aliases only for genuinely different names, nicknames,
   abbreviations or spellings ("bb king", "mcintosh|macintosh").
 - **Misses report.** Every answer a player types that is not on the list is counted in the D1 table `misses (day, qid, answer, count)`.
@@ -127,22 +127,22 @@ guitarist or other musician, an instrument, a genre, an album, a composer or a B
 Nov 13, 2026 on that has none. Nov 13 got q113 (guitarist) and Nov 14 got q114 (Broadway musical) in place of the car-model and
 boat questions (q103, q112); those two are unused leftovers that a later night may schedule.
 
-## Song questions: always say what the order is based on (owner rules, Nov 12 and Nov 15, 2026)
+## Song questions: rank by the MOST ICONIC song, and say so in the wording (owner decision, Dec 21, 2026)
 
-Any question that asks for a song, track, single, tune, hit, carol or anthem must make its ranking basis clear:
+The owner decided on Dec 21, 2026 to stop ranking song questions by Spotify streams. The real data (15+ song questions in a row) showed that
+players type the song they know best first (Thriller over Billie Jean, Baby over Love Yourself, Single Ladies over Crazy in Love,
+Umbrella over We Found Love), which is often NOT the most-streamed one. So for every NEW song question:
 
-- **Default: order the answers by Spotify streams.** Rank the songs by their all-time Spotify stream counts (look them up each night,
-  for example kworb.net's Spotify "streams" pages, Spotify's own "popular" lists or a web search; do not rank from memory) and end
-  BOTH the plain prompt and the fancy wording with **(Spotify streams)**. Example plain prompt: `Name a Beatles song (Spotify
-  streams)`; the wording ends with the same `(Spotify streams)` and must still fit in 120 characters. **This is the only bracket the
-  game uses.**
-- **Or rank on another basis on purpose** (for example the most iconic songs of a band whose biggest Spotify songs are not the ones
-  everyone thinks of). Then there is no bracket: the wording itself says what the ranking is ("the most iconic...", "a timeless
-  hit...", "a chart-topping smash of today...").
-- The checker (`scripts/check-questions.mjs`) fails any song question after q94 that is half-bracketed (bracket in only one of the two
-  texts) or, without the Spotify bracket, has no basis word in the wording; and it fails any other bracket anywhere from q95 on.
-- Why: q94 (Name a Beatles song, Nov 12) put "Hey Jude" first on gut feel about impact, but it is not the Beatles' most-streamed song on
-  Spotify ("Here Comes the Sun" is). The ranking must be defensible, and the player must know which ranking is meant.
+- **Rank by the most iconic song: the one 100 random players, teenagers included, would type first for that artist.** Use Spotify
+  streams (kworb.net) only as a cross-check and tie-breaker, never as the order. #2-#10 are the next most-typed songs. Where the biggest
+  hit is also the signature song (Nirvana, Journey, Fleetwood Mac), both orders agree and nothing changes.
+- **No "(Spotify streams)" bracket any more** on new questions (the plain prompt is just "Name a Beatles song"). The wording itself must
+  say what the ranking is, with a basis word: "most iconic", "best-loved", "signature", "timeless", "famous", "biggest hit",
+  "chart-topping" (the checker looks for one of these when there is no bracket).
+- **Old questions keep their bracket and their order** (q94 to q381 and any already scheduled): never edit a question that is scheduled
+  or played. The checker still accepts the bracket on old questions, and still rejects a half-bracketed song question.
+- Still true: the artist must be identified by a well-known fact in the wording, never by name, and the lists must be thorough
+  (50+ songs, including album tracks and common nicknames as aliases). Do not list live versions or remasters as separate answers.
 
 ## Self-test before you save
 
@@ -159,6 +159,11 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 | Name a type of cheese | a variety of dairy curd product that is aged, melted or crumbled | a pungent or creamy product of pressed, ripened milk curds (fine as it is: no key word is named) |
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
+
+- **2026-12-21 owner decisions:** (1) **Songs are now ranked by the most iconic song, with no "(Spotify streams)" bracket** (see "Song questions"
+  above), because the most iconic hit beat the most-streamed one on every song question with real data. (2) **Two typos are now forgiven from 6
+  letters** (it was 7), because "ceaser salad" for "caesar salad" was rejected: the game trims the category word and then compared the 6-letter
+  "ceaser" with one allowed mistake. Measured on 5,568 two-mistake typos of 6-letter answers: 71% accepted (was 21%), wrong answers 0.4% (was 0.4%).
 
 - **2026-12-09 real data (6-13 players per question; 2 matched):** matched: Mario Kart 2 of 4 (but see below), downward dog 6 of 9. Off: Travis Scott q283
   **"Sicko Mode" 5**, my streams-#1 Goosebumps 1 (eleventh iconic-beats-streamed song question); airport q284 **JFK 8**, LAX 2 (the most typed airport

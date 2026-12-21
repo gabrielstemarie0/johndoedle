@@ -90,14 +90,14 @@ function withoutHeads(k, heads) {
   return w.join(" ");
 }
 // The listed answer closest to `k`. How many mistakes are forgiven also depends on the LISTED spelling, so a short answer is never
-// matched loosely (two mistakes only when both words are 7+ letters, one when both are 4+). A tie between two DIFFERENT answers
+// matched loosely (two mistakes only when both words are 6+ letters, one when both are 4+). A tie between two DIFFERENT answers
 // (niger / nigeria) is refused: null. In `suggest` mode the limits are a little looser and the first words must be close.
 function nearest(index, k, limit, suggest = false) {
   if (!limit) return null;
   let bestD = limit + 1, keys = new Set();
   for (const [spelling, key] of index) {
     const minLen = Math.min(k.length, spelling.length);
-    const cap = suggest ? (minLen >= 7 ? 3 : minLen >= 5 ? 2 : minLen >= 4 ? 1 : 0) : (minLen >= 7 ? 2 : minLen >= 4 ? 1 : 0);
+    const cap = suggest ? (minLen >= 7 ? 3 : minLen >= 5 ? 2 : minLen >= 4 ? 1 : 0) : (minLen >= 6 ? 2 : minLen >= 4 ? 1 : 0);
     const lim = Math.min(limit, cap);
     const d = typoDistance(k, spelling);
     if (d > lim) continue;

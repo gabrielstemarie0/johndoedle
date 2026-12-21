@@ -80,7 +80,7 @@ Only answers on a question's list are accepted, so the only way to score nothing
 1. The browser first rejects things that can't be an answer (symbols, gibberish with no vowels, a clue word from the question) and
    anything that isn't on the question's list: the box clears, the bar shakes, a small label says why, and the clock keeps running.
 2. The answer is normalised (case, punctuation, plurals) and matched against the question's answers and aliases. Typos are
-   forgiven: 1 edit for answers of 4-7 letters, 2 for 8+, none for 3 or fewer.
+   forgiven: 1 edit for answers of 4-5 letters, 2 for 6+, none for 3 or fewer.
 3. The server repeats the same check (an unlisted answer returns `{"rejected":"notlisted"}`), finds the answer's fixed rank and
    level, and counts it once per player per question per day (`plays` table). No AI is used to judge answers any more.
 
@@ -203,8 +203,8 @@ Worker share it) and by `rejectReason` in `public/lib/rules.js`. List authors do
 
 **Typos, near misses and the misses log (Nov 16, 2026).** `resolveKey` in `public/lib/scoring.js` (shared by the browser and the Worker)
 accepts an answer that is exactly on the list, or close to ONE listed answer: two neighbouring letters swapped count as one mistake, one
-mistake is forgiven from 4 letters, two from 7 letters (so "morroco" is Morocco and "algiera" is Algeria), and doubled letters are
-compared collapsed ("tennesee"). Two mistakes are only forgiven when both the typed word and the listed answer are 7+ letters, and
+mistake is forgiven from 4 letters, two from 6 letters (Dec 21, 2026; it was 7, so "ceaser salad" now counts; so "morroco" is Morocco and "algiera" is Algeria), and doubled letters are
+compared collapsed ("tennesee"). Two mistakes are only forgiven when both the typed word and the listed answer are 6+ letters, and
 a tie between two different answers (Niger / Nigeria) is refused, so a typo never lands on the wrong neighbour. In measurements on
 ~1,600 typos per kind: swapped letters 42% to 100% accepted, two mistakes 76% to 99%, wrong answers 0.0%. A clear near miss that is not
 accepted gets a tap-to-accept **"Did you mean ...?"** button under the answer box (`suggestFor`, up to 3 mistakes, first words must

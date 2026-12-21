@@ -64,8 +64,8 @@ export const typoDistance = (a, b) => Math.min(distance(a, b), distance(collapse
 // How many mistakes are forgiven automatically (and the answer counts), by length of what was typed.
 export function allowedTypos(len) {
   if (len <= 3) return 0;
-  if (len <= 6) return 1;
-  return 2; // from 7 letters (it was 8): "morroco" for "morocco"
+  if (len <= 5) return 1;
+  return 2; // from 6 letters (owner, Dec 21, 2026; it was 7, and 8 before): "ceaser" for "caesar", "morroco" for "morocco"
 }
 // How far a near miss can be and still get a "Did you mean...?" offer (the player has to tap it).
 export function suggestTypos(len) {
