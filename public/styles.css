@@ -410,7 +410,7 @@ main { padding-bottom: 24px; }
 .best-tab[aria-selected="true"] span { color: #fff; }
 .best-note { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
 
-/* ===== repair scuffle: a cartoon fight cloud full of cleaning supplies and gloved arms ===== */
+/* ===== repair scuffle: a cartoon fight cloud full of tools and gloved arms ===== */
 .mute-btn { position: absolute; top: -6px; right: -4px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 16px; cursor: pointer; }
 .scuffle { position: absolute; left: 50%; top: 50%; width: 82%; transform: translate(-50%, -50%); pointer-events: none; z-index: 2; }
 .scuffle svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .25)); }
@@ -424,9 +424,14 @@ main { padding-bottom: 24px; }
 @keyframes poke { from { transform: translateX(-16px); } to { transform: translateX(8px); } }
 .scuffle .twinkle { animation: twinkle .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
 @keyframes twinkle { from { transform: scale(.7) rotate(-15deg); opacity: .6; } to { transform: scale(1.3) rotate(15deg); opacity: 1; } }
+.scuffle .spin { transform-box: fill-box; transform-origin: center; animation: buffSpin .12s linear infinite alternate; }
+@keyframes buffSpin { from { transform: scaleX(.4); } to { transform: scaleX(1); } }
+.scuffle .flame { transform-box: fill-box; transform-origin: left center; animation: flame .1s linear infinite alternate; }
+@keyframes flame { from { transform: scale(.7, .8); } to { transform: scale(1.2, 1.1); } }
+.scuffle .fx-bit { z-index: 3; }
 .bam { position: absolute; font: 900 22px/1 Impact, "Arial Black", system-ui, sans-serif; color: #ffd23f; -webkit-text-stroke: 3px #1d2433; paint-order: stroke fill; text-shadow: 2px 2px 0 #1d2433; transform: rotate(var(--r)); animation: bamPop .7s ease-out forwards; white-space: nowrap; }
 @keyframes bamPop { 0% { opacity: 0; transform: rotate(var(--r)) scale(.3); } 20% { opacity: 1; transform: rotate(var(--r)) scale(1.25); } 80% { opacity: 1; transform: rotate(var(--r)) scale(1); } 100% { opacity: 0; transform: rotate(var(--r)) translateY(-14px) scale(1); } }
-@media (prefers-reduced-motion: reduce) { .scuffle .cloud, .scuffle .poke, .scuffle .twinkle { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .scuffle .cloud, .scuffle .poke, .scuffle .twinkle, .scuffle .spin, .scuffle .flame { animation: none; } }
 .finale-car.fighting { overflow: visible; }
 .scuffle { width: 66%; }
 @keyframes poke { from { transform: translateX(-6px); } to { transform: translateX(16px); } }

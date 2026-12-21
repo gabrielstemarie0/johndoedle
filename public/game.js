@@ -9,7 +9,6 @@ import { isValidAnswer, normalize } from "./lib/text.js";
 import { LEVELS, NOTHING, levelById, levelForRank, judgeLocal, isListed, suggestFor, isPartial } from "./lib/scoring.js";
 import { CARS, LEVEL_ORDER, PIECE_ODDS, PRESTIGE_GAMES, carsOfLevel, carById, carSVG, carSideSVG, money } from "./cars.js";
 import { createScene } from "./scene.js";
-import { ANIMALS } from "./animals.js";
 
 // ---------- settings ----------
 const LAUNCH_DAY = "2026-11-02"; // game #1
@@ -70,7 +69,7 @@ function uid() {
   crypto.getRandomValues(a);
   return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join("");
 }
-const repairCost = () => carById(state.wallet.car).repair || 25; // dollars per crash: depends on the car you drive (see cars.js)
+const repairCost = () => carById(state.wallet.car).repair || 25; // dollars per pothole: depends on the car you drive (see cars.js)
 const zeroPieces = () => Object.fromEntries(LEVEL_ORDER.map((l) => [l, 0]));
 // hits = unrepaired crashes, boxes = unopened mystery boxes, pieces = loose puzzle pieces per level, progress = pieces put toward each car
 const newWallet = () => ({ spent: 0, owned: ["rusty"], car: "rusty", hits: 0, boxes: 0, pieces: zeroPieces(), progress: {}, perfect: 0 });
@@ -356,7 +355,7 @@ async function lockIn(timedOut = false) {
   save();
   if (crashed) {
     scene.resolve(false, { damage: state.wallet.hits });
-    scene.say(timedOut ? "TOO SLOW! CRASH!" : "WRONG TURN! CRASH!", true);
+    scene.say(timedOut ? "TOO SLOW! POTHOLE!" : "WRONG TURN! POTHOLE!", true);
   } else {
     scene.resolve(true, { spaces: lvl.spaces });
     scene.say(`SWERVED! +${money(result.pts)}`);
@@ -368,12 +367,12 @@ async function lockIn(timedOut = false) {
   $("fb-pts").textContent = fmt(result.pts);
   $("fb-pts").className = `pts lvl-${lvl.id}`;
   $("fb-level").textContent = crashed
-    ? `💥 Crash · ${timedOut ? "out of time" : "couldn't be scored"}`
+    ? `💥 Pothole · ${timedOut ? "out of time" : "couldn't be scored"}`
     : `${lvl.emoji} ${lvl.name}`;
   $("fb-text").textContent = timedOut
-    ? `You ran out of time and hit the ${ANIMALS[cur % ANIMALS.length]}.`
+    ? `You ran out of time and hit a pothole.`
     : result.limited
-      ? `Too many requests, so this answer couldn't be scored. You hit the ${ANIMALS[cur % ANIMALS.length]}.`
+      ? `Too many requests, so this answer couldn't be scored. You hit a pothole.`
       : result.level === "johndoe"
         ? `"${result.label}" is the #1 answer. You swerved clear!`
         : `"${result.label}" is ${lvl.note}. You swerved clear.`;
@@ -497,12 +496,14 @@ function noise(dur, { vol = 0.2, freq = 2000, q = 1, at = 0, type = "bandpass" }
   src.start(t);
 }
 const sfx = {
-  // cleaning sounds for the end-of-game scene
-  squeak() { tone(2300 + Math.random() * 500, 0.09, { vol: 0.08, slide: 1.3 }); tone(2900, 0.07, { vol: 0.06, slide: 0.8, at: 0.1 }); noise(0.05, { vol: 0.06, freq: 6000, type: "highpass" }); },
-  squeegee() { [0, 0.09, 0.18].forEach((at, i) => tone(1700 + i * 140, 0.11, { type: "triangle", vol: 0.07, slide: 1.5, at })); noise(0.3, { vol: 0.09, freq: 5200, q: 5, type: "bandpass" }); },
-  spray() { tone(1200, 0.025, { type: "square", vol: 0.05 }); noise(0.38, { vol: 0.2, freq: 3800, type: "highpass", at: 0.02 }); noise(0.2, { vol: 0.12, freq: 6500, type: "highpass", at: 0.25 }); },
-  scrub() { for (let i = 0; i < 7; i++) noise(0.04, { vol: 0.13, freq: 1500 + (i % 2) * 500, q: 0.9, at: i * 0.05 }); },
-  swish() { noise(0.34, { vol: 0.2, freq: 1100, q: 0.6 }); tone(500, 0.3, { vol: 0.04, slide: 2.4 }); },
+  // tool sounds for the end-of-game repair scene
+  ratchet() { for (let i = 0; i < 5; i++) { noise(0.025, { vol: 0.16, freq: 3200, q: 4, at: i * 0.07 }); tone(1500 + i * 60, 0.03, { type: "square", vol: 0.05, at: i * 0.07 }); } },
+  clang() { noise(0.05, { vol: 0.3, freq: 1800, q: 0.8 }); tone(180, 0.1, { vol: 0.25, slide: 0.5 }); [1180, 1760, 2650].forEach((f, i) => tone(f, 0.45 - i * 0.1, { vol: 0.1 - i * 0.02, slide: 0.98 })); },
+  whirr() { tone(220, 0.55, { type: "sawtooth", vol: 0.07, slide: 2.6 }); tone(330, 0.55, { type: "sawtooth", vol: 0.04, slide: 0.5, at: 0.3 }); noise(0.5, { vol: 0.06, freq: 2500, q: 0.7 }); },
+  spray() { tone(900, 0.025, { type: "square", vol: 0.05 }); noise(0.4, { vol: 0.22, freq: 4200, type: "highpass", at: 0.02 }); noise(0.2, { vol: 0.1, freq: 7000, type: "highpass", at: 0.3 }); },
+  crackle() { for (let i = 0; i < 9; i++) noise(0.012 + Math.random() * 0.02, { vol: 0.12 + Math.random() * 0.12, freq: 2500 + Math.random() * 4000, q: 0.6, at: Math.random() * 0.4 }); tone(110, 0.4, { type: "sawtooth", vol: 0.03 }); },
+  drill() { for (let i = 0; i < 6; i++) tone(520 + (i % 2) * 40, 0.05, { type: "sawtooth", vol: 0.06, at: i * 0.045 }); noise(0.3, { vol: 0.07, freq: 3500, q: 1.5 }); },
+  clunk() { tone(140, 0.18, { vol: 0.3, slide: 0.4 }); noise(0.08, { vol: 0.2, freq: 600, q: 0.8 }); tone(90, 0.2, { vol: 0.2, slide: 0.6, at: 0.1 }); },
   poof() { noise(0.4, { vol: 0.28, freq: 700, type: "lowpass" }); tone(240, 0.3, { vol: 0.22, slide: 0.35 }); },
   ding() { tone(1318, 0.5, { vol: 0.2 }); tone(1760, 0.8, { vol: 0.18, at: 0.12 }); },
   tada() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.4, { type: "triangle", vol: 0.16, at: i * 0.09 })); },
@@ -520,23 +521,40 @@ const sfx = {
   },
   cash() { tone(1568, 0.1, { type: "square", vol: 0.08 }); tone(2093, 0.4, { type: "square", vol: 0.08, at: 0.09 }); },
 };
-const FIGHT = [["SQUEAK!", "squeak"], ["PSSSHT!", "spray"], ["SCRUB!", "scrub"], ["SQUEEGEE!", "squeegee"], ["SPLASH!", "swish"], ["SPRITZ!", "spray"], ["SWISH!", "swish"], ["WIPE!", "squeegee"]];
+// each step: [comic word, sound, effect emojis flying out of the cloud]. The tools do their jobs on the car one mess at a time.
+const FIGHT = [
+  ["CLANG!", "clang", ["💥", "⭐"]], ["CLICK-CLICK!", "ratchet", ["🔩", "✨"]], ["WHIRRR!", "whirr", ["✨", "💫"]],
+  ["PSSSHT!", "spray", ["🎨", "💨"]], ["ZZZAP!", "crackle", ["🔥", "✨", "⚡"]], ["BRRRT!", "drill", ["🔩", "⚙️"]],
+  ["BANG!", "clang", ["💥", "⭐"]], ["TIGHTEN!", "ratchet", ["🔩", "✨"]], ["BUFF!", "whirr", ["✨", "💫"]],
+  ["SPRAY!", "spray", ["🎨", "💨"]], ["SIZZLE!", "crackle", ["🔥", "✨", "⚡"]], ["CLUNK!", "clunk", ["🧰", "✨"]],
+];
 
-// A classic cartoon fight cloud, but the things flying out of it are cleaning supplies (sponge, spray bottle, broom, bucket, soap) held by gloved arms.
+// A classic cartoon fight cloud, but the things flying out of it are tools (wrench, hammer, power buffer, spray gun, welding torch, screwdriver, sandpaper, toolbox) held by gloved arms.
 function scuffleSVG() {
   const blobs = [[100, 70, 44], [68, 58, 28], [134, 56, 30], [62, 88, 27], [140, 90, 29], [100, 102, 30], [100, 40, 26], [84, 72, 26], [118, 72, 26]];
   const out = blobs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + 1.5}" fill="#8c7357" stroke="#8c7357" stroke-width="4"/>`).join("");
   const fill = blobs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ecd9bd"/>`).join("");
   const swirl = `<g fill="none" stroke="#c9ae8a" stroke-width="3" stroke-linecap="round"><path d="M70 62 q12 -16 28 -4"/><path d="M108 52 q18 -6 24 10"/><path d="M80 94 q14 10 30 2"/><path d="M118 88 q12 -2 16 -14"/><circle cx="100" cy="72" r="13"/></g>`;
-  const skin = "#ffe45c", ink = "#5b3d22"; // yellow rubber gloves
-  const arm = (tool) => `<rect x="0" y="-5" width="24" height="10" rx="5" fill="${skin}" stroke="${ink}" stroke-width="1.5"/><rect x="0" y="-5.5" width="9" height="11" rx="3" fill="#2fb7c9" stroke="${ink}" stroke-width="1.5"/><circle cx="27" cy="0" r="7.5" fill="#fff" stroke="${ink}" stroke-width="1.5"/><text x="28" y="9" font-size="26" text-anchor="middle">${tool}</text>`;
-  const boot = `<rect x="0" y="-6" width="16" height="12" rx="3" fill="#3a5ea8" stroke="#223c75" stroke-width="1.5"/><path d="M14 -8 H31 Q38 -8 38 0 Q38 8 31 8 H14 Z" fill="#7a4a24" stroke="#3b2412" stroke-width="2"/>`;
-  const hat = `<path d="M0 -13 Q20 -13 20 0 Q20 13 0 13 Z" fill="#8fdcff" stroke="#2a7fa8" stroke-width="2"/><rect x="-3" y="-15" width="6" height="30" rx="2" fill="#4fb6e6" stroke="#2a7fa8" stroke-width="1.5"/>`;
+  const skin = "#f2a65a", ink = "#3b2a1a"; // work gloves
+  const em = (e) => `<text x="1" y="9" font-size="26" text-anchor="middle">${e}</text>`;
+  const st = `stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"`;
+  const T = { // every tool is drawn pointing along +x, centred near (0,0)
+    wrench: em("🔧"), hammer: em("🔨"), screwdriver: em("🪛"), toolbox: em("🧰"),
+    buffer: `<rect x="-4" y="-3" width="18" height="6" rx="2" fill="#e5483b" ${st}/><rect x="14" y="-9" width="5" height="18" rx="2" fill="#555" ${st}/><ellipse class="spin" cx="21" cy="0" rx="3" ry="11" fill="#ffd23f" ${st}/><rect x="-9" y="-6" width="7" height="12" rx="3" fill="#2b2f3a" ${st}/>`,
+    spraygun: `<path d="M-8 -5 H10 L16 -2 V3 H10 L8 10 H0 L2 3 H-8 Z" fill="#2f8f5b" ${st}/><rect x="16" y="-1.5" width="6" height="3" fill="#bbb" ${st}/><rect x="-6" y="-12" width="12" height="8" rx="2" fill="#7fd3ff" ${st}/>`,
+    torch: `<rect x="-10" y="-3.5" width="20" height="7" rx="3" fill="#c9302c" ${st}/><rect x="10" y="-2" width="12" height="4" fill="#9aa0a8" ${st}/><path class="flame" d="M22 0 q8 -7 15 0 q-7 7 -15 0 Z" fill="#6ee7ff" stroke="#fff" stroke-width="1.5"/>`,
+    sandpaper: `<rect x="-12" y="-9" width="24" height="18" rx="3" fill="#d9b26b" ${st}/><rect x="-12" y="-9" width="24" height="7" rx="3" fill="#5f6b7a" ${st}/><g fill="#8a6a32"><circle cx="-6" cy="3" r="1"/><circle cx="0" cy="5" r="1"/><circle cx="6" cy="2" r="1"/><circle cx="-2" cy="1" r="1"/></g>`,
+    putty: `<rect x="-11" y="-3" width="9" height="6" rx="2" fill="#2b2f3a" ${st}/><path d="M-2 -6 H20 L24 0 L20 6 H-2 Z" fill="#cfd5dc" ${st}/>`,
+  };
+  const arm = (tool) => `<rect x="0" y="-5" width="24" height="10" rx="5" fill="#3f5aa8" stroke="${ink}" stroke-width="1.5"/><rect x="0" y="-5.5" width="9" height="11" rx="3" fill="#c9302c" stroke="${ink}" stroke-width="1.5"/><circle cx="27" cy="0" r="7.5" fill="${skin}" stroke="${ink}" stroke-width="1.5"/><g transform="translate(34 0)">${tool}</g>`;
+  const boot = `<rect x="0" y="-6" width="16" height="12" rx="3" fill="#3f5aa8" stroke="#223c75" stroke-width="1.5"/><path d="M14 -8 H31 Q38 -8 38 0 Q38 8 31 8 H14 Z" fill="#7a4a24" stroke="#3b2412" stroke-width="2"/>`;
+  const hat = `<path d="M0 -13 Q20 -13 20 0 Q20 13 0 13 Z" fill="#ffd23f" stroke="#a37a00" stroke-width="2"/><rect x="-3" y="-15" width="6" height="30" rx="2" fill="#f2b600" stroke="#a37a00" stroke-width="1.5"/>`;
   const limbs = [
-    [-140, arm("🧽"), 0.0, 0.26], [-48, arm("🧴"), 0.1, 0.3], [18, boot, 0.05, 0.34], [150, arm("🧹"), 0.15, 0.28],
-    [102, boot, 0.2, 0.32], [-92, hat, 0.12, 0.36], [196, arm("🪣"), 0.18, 0.27], [60, arm("🧼"), 0.08, 0.31],
+    [-140, arm(T.hammer), 0.0, 0.26], [-48, arm(T.spraygun), 0.1, 0.3], [18, arm(T.buffer), 0.05, 0.34], [150, arm(T.wrench), 0.15, 0.28],
+    [102, arm(T.torch), 0.2, 0.32], [-92, hat, 0.12, 0.36], [196, arm(T.screwdriver), 0.18, 0.27], [60, arm(T.putty), 0.08, 0.31],
+    [-8, boot, 0.14, 0.3], [128, arm(T.sandpaper), 0.22, 0.29], [-118, arm(T.toolbox), 0.06, 0.33],
   ].map(([a, shape, delay, dur]) => `<g transform="translate(100 70) rotate(${a})"><g class="poke" style="animation-delay:${delay}s;animation-duration:${dur}s"><g transform="translate(52 0)">${shape}</g></g></g>`).join("");
-  const stars = `<text class="twinkle" x="14" y="26" font-size="22">🫧</text><text class="twinkle" x="168" y="30" font-size="18" style="animation-delay:.2s">🫧</text><text class="twinkle" x="176" y="124" font-size="20" style="animation-delay:.35s">🫧</text><text class="twinkle" x="6" y="118" font-size="16" style="animation-delay:.1s">✨</text>`;
+  const stars = `<text class="twinkle" x="14" y="26" font-size="22">⚙️</text><text class="twinkle" x="168" y="30" font-size="18" style="animation-delay:.2s">🔩</text><text class="twinkle" x="176" y="124" font-size="20" style="animation-delay:.35s">✨</text><text class="twinkle" x="6" y="118" font-size="16" style="animation-delay:.1s">⚡</text>`;
   return `<svg viewBox="0 0 200 140" aria-hidden="true">${limbs}<g class="cloud">${out}${fill}${swirl}</g>${stars}</svg>`;
 }
 function comicWord(host, text) {
@@ -557,20 +575,23 @@ async function repairScuffle(host, layers, box, showClean) {
   host.append(sc);
   sfx.poof();
   await sleep(380);
-  let n = layers;
-  const blood = box.querySelectorAll(".blood");
-  blood.forEach((b) => { b.style.transition = "opacity .25s"; });
-  for (let step = 0; step < 12; step++) {
-    const [word, sound] = FIGHT[(step * 3 + Math.floor(Math.random() * 3)) % FIGHT.length];
+  // the car's damage groups (dmg d1..dN): the worst mess (highest number) gets fixed first, one per tool action
+  const mess = [...box.querySelectorAll(".dmg")]
+    .map((g) => ({ g, n: +((g.getAttribute("class") || "").match(/\bd(\d+)\b/) || [0, 0])[1] }))
+    .sort((a, b) => b.n - a.n)
+    .map((m) => m.g);
+  mess.forEach((g) => { g.style.transition = "opacity .35s"; });
+  const steps = 12, first = 1, span = steps - 3; // the last steps polish the finished car
+  for (let step = 0; step < steps; step++) {
+    const [word, sound, bits] = FIGHT[step % FIGHT.length];
     sfx[sound]();
     comicWord(sc, word);
-    blood.forEach((b) => { b.style.opacity = String(Math.max(0, 1 - (step + 1) / 10)); }); // the red gets scrubbed away
-    if (step % 2 === 1 && n >= 1) { // a bit of the damage disappears inside the cloud
-      box.querySelectorAll(`.d${n}`).forEach((g) => { g.style.transition = "opacity .3s"; g.style.opacity = "0"; });
-      n--;
-    }
+    burst(sc, bits, 4, 70);
+    mess.forEach((g, i) => { if (step === first + Math.floor((i * span) / mess.length)) g.style.opacity = "0"; });
     await sleep(240);
   }
+  mess.forEach((g) => { g.style.opacity = "0"; });
+  sfx.clunk();
   sc.classList.remove("in");
   sc.classList.add("out");
   sfx.poof();
@@ -702,7 +723,7 @@ async function playFinale(fresh, dmg) {
   const net = win - bill.paid;
   const car = carById(state.wallet.car);
   const showCar = (damage) => { $("finale-car-svg").innerHTML = carSideSVG(car, { damage, farmer: true }); };
-  const costText = `🧽 Repairs: −${money(bill.paid)}${bill.each && bill.hits > 1 ? ` (${bill.hits} × ${money(bill.each)})` : ""}`;
+  const costText = `🔧 Repairs: −${money(bill.paid)}${bill.each && bill.hits > 1 ? ` (${bill.hits} × ${money(bill.each)})` : ""}`;
   const debtEl = $("finale-debt");
   const showDebt = () => { // repairs can push your cash below zero: say so plainly
     const debt = balance() < 0;
@@ -761,8 +782,8 @@ async function playFinale(fresh, dmg) {
   await sleep(dmg ? 1700 : 1100);
   // 4. automatic repair, then the bill comes out of the total
   if (dmg) {
-    status.textContent = "🧽 Cleaning up…";
-    await repairScuffle(carBox, Math.min(4, dmg), $("finale-car-svg"), () => { showCar(0); scene.setDamage(0); });
+    status.textContent = "🔧 Fixing up…";
+    await repairScuffle(carBox, Math.min(7, dmg), $("finale-car-svg"), () => { showCar(0); scene.setDamage(0); });
     status.textContent = "✨ Good as new";
     sfx.ding();
     burst(fx, ["✨", "⭐"], 14, 110);
@@ -842,7 +863,7 @@ function renderResults(fresh = false, dmg = 0) {
     main.append(q, coded, you);
     const p = document.createElement("span");
     p.className = `row-pts lvl-${lvl.id}`;
-    p.textContent = a.pts > 0 ? `${lvl.emoji} ${lvl.name} ${fmt(a.pts)}` : `💥 Crash $0`;
+    p.textContent = a.pts > 0 ? `${lvl.emoji} ${lvl.name} ${fmt(a.pts)}` : `💥 Pothole $0`;
     li.append(num, main, p);
     // The fixed ranking for this question, one level at a time: pick John Doe, Average Joe, Neighbor, Stranger or Alien.
     const det = document.createElement("details");
@@ -1239,7 +1260,7 @@ function carRow(car) {
   const price = document.createElement("div"); price.className = "shop-price"; price.textContent = car.price ? money(car.price) : "Free";
   const rep = document.createElement("div");
   rep.className = "shop-repair";
-  rep.textContent = `🧽 Repair: ${money(car.repair)} per crash`;
+  rep.textContent = `🔧 Repair: ${money(car.repair)} per pothole`;
   const mult = document.createElement("div");
   mult.className = "shop-mult";
   mult.textContent = car.mult ? `💰 +${car.mult.toLocaleString("en-US")}% on your winnings` : "No winnings bonus";

@@ -4,7 +4,6 @@
 // nothing) and you hit it. Drawn on a canvas, no image files. The scene only reacts to what the game tells
 // it; it has no game logic of its own.
 import { carDataURI, carById } from "./cars.js";
-import { ANIMALS, HEIGHT_M, draw as drawAnimal } from "./animals.js";
 
 const REDUCED = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MAX_SPACES = 35;
@@ -48,8 +47,22 @@ const SEG = 1.6;
 const Z_NEAR = 0.7;
 const Z_FAR = 70;
 
-// the obstacle is a farm animal, a bigger one with each question: chicken, turkey, goat, sheep, pig, horse, cow
-const OBSTACLES = ANIMALS;
+// the obstacle is a pothole, a bigger and nastier one with each question (7 sizes, a small crack-and-hole to a crater)
+const POTHOLE_M = [0.6, 0.85, 1.1, 1.45, 1.85, 2.3, 2.8]; // width in metres
+const POTHOLES = POTHOLE_M.map((m, i) => {
+  const r = rng(101 + i * 37), n = 11 + i * 2, TAU = Math.PI * 2;
+  let rad = 1; const hole = [], rim = [];
+  for (let k = 0; k < n; k++) { rad = clamp(rad + (r() - 0.5) * 0.42, 0.72, 1.12); const a = (k / n) * TAU; hole.push([Math.cos(a) * rad, Math.sin(a) * rad]); }
+  for (let k = 0; k < n * 2; k++) { const a = (k / (n * 2)) * TAU, hr = 1 + (k % 2 ? 0.25 + r() * 0.35 : 0.08 + r() * 0.12); rim.push([Math.cos(a) * hr * (0.9 + r() * 0.15), Math.sin(a) * hr * (0.9 + r() * 0.15)]); }
+  const cracks = [];
+  for (let k = 0; k < 4 + i; k++) {
+    let a = r() * TAU, d = 1.15, x = Math.cos(a) * d, y = Math.sin(a) * d; const pts = [[x, y]], segs = 2 + Math.floor(r() * 3);
+    for (let j = 0; j < segs; j++) { a += (r() - 0.5) * 0.9; d = 0.25 + r() * 0.45; x += Math.cos(a) * d; y += Math.sin(a) * d; pts.push([x, y]); }
+    cracks.push(pts);
+  }
+  const gravel = Array.from({ length: 3 + i * 2 }, () => { const a = r() * TAU, d = 1.1 + r() * 0.9; return { x: Math.cos(a) * d, y: Math.sin(a) * d, s: 0.05 + r() * 0.09, rot: r() * 3, tone: r() }; });
+  return { m, hole, rim, cracks, gravel, depth: 0.1 + i * 0.05, puddle: i === 2 || i === 4 || i === 6 };
+});
 // The car is drawn 1.84 half-lane-units wide (0.92 of a lane) and its body is 72% of that image, which is a real 1.8 m: so 1 m = 0.736 u.
 const M_PER_U = 0.736;
 
@@ -254,33 +267,74 @@ export function createScene(root, fuelEl) {
     return { x, y: yb, w, h };
   }
 
+  const POT_K = 0.4; // how flat a road feature looks from the driver's seat
+  function drawPothole(L, pxm, pal) {
+    const P = POTHOLES[L - 1], R = (P.m / 2) * pxm, K = POT_K, c = ctx;
+    const poly = (pts, sx, sy, ox = 0, oy = 0) => { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x * sx + ox, y * sy + oy) : c.moveTo(x * sx + ox, y * sy + oy))); c.closePath(); };
+    const lw = Math.max(0.6, R * 0.025);
+    // oil stain / patched asphalt around it
+    c.fillStyle = "rgba(10,10,18,.16)"; c.beginPath(); c.ellipse(0, 0, R * 1.9, R * 1.9 * K, 0, 0, 7); c.fill();
+    // cracks
+    c.strokeStyle = "rgba(8,8,14,.7)"; c.lineWidth = lw; c.lineJoin = "round"; c.lineCap = "round";
+    for (const cr of P.cracks) { c.beginPath(); cr.forEach(([x, y], i) => (i ? c.lineTo(x * R, y * R * K) : c.moveTo(x * R, y * R * K))); c.stroke(); }
+    // broken-asphalt rim, lighter than the road
+    c.fillStyle = mixHex(pal.rA, "#c9c6c0", 0.38); poly(P.rim, R, R * K); c.fill();
+    c.strokeStyle = "rgba(0,0,0,.35)"; c.lineWidth = lw; c.stroke();
+    c.fillStyle = "rgba(255,255,255,.1)"; poly(P.rim, R * 0.97, R * K * 0.97, 0, -R * K * 0.05); c.fill();
+    // the hole: far wall shows, floor is deeper and darker
+    const dp = P.depth * R * K * 1.6;
+    c.save(); poly(P.hole, R, R * K); c.clip();
+    c.fillStyle = mixHex(pal.rA, "#6b5a48", 0.45); c.fillRect(-R * 1.3, -R * K * 1.3, R * 2.6, R * K * 2.6);
+    const g = c.createRadialGradient(0, dp, 0, 0, dp, R * 1.1);
+    g.addColorStop(0, "#07070b"); g.addColorStop(1, "#1d1c22");
+    c.fillStyle = g; poly(P.hole, R * 0.95, R * K * 0.95, 0, dp); c.fill();
+    if (P.puddle) {
+      c.fillStyle = "rgba(110,150,195,.5)"; c.beginPath(); c.ellipse(R * 0.05, dp + R * K * 0.18, R * 0.62, R * K * 0.32, 0, 0, 7); c.fill();
+      c.fillStyle = "rgba(235,245,255,.55)"; c.beginPath(); c.ellipse(-R * 0.18, dp + R * K * 0.1, R * 0.24, R * K * 0.08, -0.1, 0, 7); c.fill();
+    }
+    c.restore();
+    c.strokeStyle = "rgba(240,236,228,.28)"; c.lineWidth = lw * 1.2; poly(P.hole, R, R * K); c.stroke(); // lit lip
+    // loose gravel
+    for (const gr of P.gravel) {
+      c.fillStyle = gr.tone < 0.5 ? "#8b8c94" : "#6e655d"; const s = gr.s * R;
+      c.save(); c.translate(gr.x * R, gr.y * R * K); c.rotate(gr.rot); c.beginPath(); c.moveTo(-s, 0); c.lineTo(-s * 0.2, -s * 0.7); c.lineTo(s, -s * 0.2); c.lineTo(s * 0.5, s * 0.6); c.lineTo(-s * 0.6, s * 0.5); c.closePath(); c.fill(); c.restore();
+    }
+    // warning cones beside the big ones
+    const cone = (ox) => {
+      const h = 0.55 * pxm, w = 0.15 * pxm; c.save(); c.translate(ox, R * K * 0.35);
+      c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(0, 0, w * 1.5, w * 0.5, 0, 0, 7); c.fill();
+      c.fillStyle = "#2b2d36"; c.fillRect(-w * 1.15, -w * 0.3, w * 2.3, w * 0.5);
+      c.fillStyle = "#ff7a1a"; c.beginPath(); c.moveTo(-w, -w * 0.3); c.lineTo(-w * 0.18, -h); c.lineTo(w * 0.18, -h); c.lineTo(w, -w * 0.3); c.closePath(); c.fill();
+      c.fillStyle = "#f4f4f4"; c.beginPath(); c.moveTo(-w * 0.62, -h * 0.46); c.lineTo(-w * 0.42, -h * 0.72); c.lineTo(w * 0.42, -h * 0.72); c.lineTo(w * 0.62, -h * 0.46); c.closePath(); c.fill();
+      c.restore();
+    };
+    if (L >= 5) cone(-R * 1.55 - 0.2 * pxm);
+    if (L >= 7) cone(R * 1.55 + 0.2 * pxm);
+  }
+
   function drawObstacle(o, z) {
     const u = rw / z / 3, x = X(0, z), y = Y(z);
     ctx.save();
     ctx.translate(x, y);
-    if (o.mode === "knock") {
-      const t = clamp((S.t - o.t0) / 0.9, 0, 1);
-      ctx.translate(o.vx * t * u * 6, -t * u * 5 + t * t * u * 3);
-      ctx.rotate(o.spin * t * 7);
-      ctx.globalAlpha = 1 - t * t;
-    }
-    if (o.mode === "knock") { ctx.restore(); return; } // it is gone: the splat is on the car now
-    // the last second: it sees what is coming
-    const left = (o.held ? o.heldFrac : o.frac ?? 1) * (o.durationMs || 25000) / 1000;
-    const fear = o.mode === "hit" || (o.mode === "timer" && left <= 1);
-    if (fear && !REDUCED) ctx.translate(Math.sin(S.t * 70) * u * 0.05, 0); // trembling
-    drawAnimal(ctx, o.kind, 0, 0, u * M_PER_U * (HEIGHT_M[o.kind] ?? 1), { fear }); // true to scale with the car
+    if (o.mode === "knock") ctx.globalAlpha = 1 - clamp((S.t - o.t0 - 0.3) / 0.6, 0, 1); // the car is over it; it falls behind
+    drawPothole(o.level, u * M_PER_U, S.pal);
     ctx.restore();
   }
 
   function drawPlayer(p) {
     const im = img(S.car, { damage: S.damage, farmer: true });
-    const bob = REDUCED ? 0 : Math.sin(S.t * 14) * (0.6 + S.boost) * (1 - S.brake);
+    let bob = REDUCED ? 0 : Math.sin(S.t * 14) * (0.6 + S.boost) * (1 - S.brake);
     const lane = (2 * rw) / Z_CAR / 3;
+    let jt = 0;
+    if (S.jolt && !REDUCED) { // a wheel drops into the hole: a hard dip, then a bounce that dies away
+      const age = S.t - S.jolt.t0, k = Math.exp(-age * 5.5), a = 0.5 + S.jolt.size * 0.5;
+      if (age > 1.5) S.jolt = null;
+      else { bob += Math.sin(age * 24) * k * lane * 0.09 * a; jt = Math.sin(age * 19) * k * 0.085 * a * S.jolt.dir; }
+    }
     ctx.save();
     // shadow
     ctx.fillStyle = "rgba(0,0,0,.28)"; ctx.beginPath(); ctx.ellipse(X(S.px, Z_CAR), Y(Z_CAR) + 3, lane * 0.46, lane * 0.07, 0, 0, 7); ctx.fill();
-    const sp = drawSprite(im, S.px, Z_CAR, 0.92, S.tilt + S.wobble, bob);
+    const sp = drawSprite(im, S.px, Z_CAR, 0.92, S.tilt + S.wobble + jt, bob);
     // nitro flames out of the exhaust after a big score
     if (sp && S.flame > 0.05 && !REDUCED) {
       for (const dx of [-0.2, 0.2]) {
@@ -295,10 +349,12 @@ export function createScene(root, fuelEl) {
 
   function emit(x, y, type, n) {
     for (let i = 0; i < n; i++) {
+      const R = Math.random;
       S.particles.push(type === "smoke"
-        ? { x: x + (Math.random() - 0.5) * 30, y, vx: (Math.random() - 0.5) * 22, vy: -30 - Math.random() * 40, life: 0, max: 1.2 + Math.random() * 0.9, r: 7 + Math.random() * 9, type }
-        : type === "blood" ? { x, y, vx: (Math.random() - 0.5) * 380, vy: -60 - Math.random() * 260, life: 0, max: 0.6 + Math.random() * 0.5, r: 2 + Math.random() * 3.5, type }
-        : { x, y, vx: (Math.random() - 0.5) * 320, vy: -80 - Math.random() * 220, life: 0, max: 0.5 + Math.random() * 0.4, r: 1.6, type });
+        ? { x: x + (R() - 0.5) * 30, y, vx: (R() - 0.5) * 22, vy: -30 - R() * 40, life: 0, max: 1.2 + R() * 0.9, r: 7 + R() * 9, type }
+        : type === "dust" ? { x: x + (R() - 0.5) * 70, y, vx: (R() - 0.5) * 150, vy: -20 - R() * 60, life: 0, max: 0.7 + R() * 0.6, r: 8 + R() * 12, type, tone: R() }
+        : type === "chip" ? { x: x + (R() - 0.5) * 40, y, vx: (R() - 0.5) * 340, vy: -160 - R() * 330, life: 0, max: 0.55 + R() * 0.45, r: 1.8 + R() * 3, type, rot: R() * 6, tone: R() }
+        : { x, y, vx: (R() - 0.5) * 320, vy: -80 - R() * 220, life: 0, max: 0.4 + R() * 0.3, r: 1.6, type });
     }
   }
 
@@ -366,7 +422,7 @@ export function createScene(root, fuelEl) {
 
     // damage smoke
     if (S.damage >= 2 && motion && Math.random() < 0.18 * Math.min(4, S.damage)) { const sp = carPos(); if (sp) emit(sp.x, sp.y - sp.h * 0.7, "smoke", 1); }
-    for (const p of S.particles) { p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.type === "spark" || p.type === "blood") p.vy += 700 * dt; }
+    for (const p of S.particles) { p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.type === "spark") p.vy += 700 * dt; else if (p.type === "chip") { p.vy += 1000 * dt; p.rot += dt * 9; } else if (p.type === "dust") { p.vx *= Math.exp(-dt * 2); p.vy *= Math.exp(-dt * 2); } }
     S.particles = S.particles.filter((p) => p.life < p.max);
   }
 
@@ -374,10 +430,15 @@ export function createScene(root, fuelEl) {
 
   function impact(o) {
     if (o.pendingDamage != null) { S.damage = o.pendingDamage; img(S.car, { damage: S.damage, farmer: true }); }
-    o.mode = "knock"; o.t0 = S.t; o.vx = Math.random() < 0.5 ? -1 : 1; o.spin = (Math.random() - 0.5) * 2;
+    o.mode = "knock"; o.t0 = S.t;
     if (!REDUCED) {
-      S.shake = 1; S.flash = 0.7; S.brake = 1; S.wobble = (Math.random() < 0.5 ? -1 : 1) * 0.16;
-      const sp = carPos(); emit(sp.x, sp.y - sp.h * 0.6, "smoke", 8); emit(sp.x, sp.y - sp.h * 0.6, "blood", 34);
+      const L = o.level, dir = Math.random() < 0.5 ? -1 : 1;
+      S.shake = 0.55 + L * 0.05; S.flash = 0.35; S.brake = 1; S.wobble = dir * 0.05;
+      S.jolt = { t0: S.t, size: (L - 1) / 6, dir };
+      const sp = carPos(), gy = sp.y - sp.h * 0.08;
+      emit(sp.x, gy, "dust", 8 + L * 2); emit(sp.x, gy, "chip", 9 + L * 3);
+      if (L >= 4) emit(sp.x, gy - sp.h * 0.05, "spark", 3 + (L - 4) * 3);
+      if (S.damage >= 2) emit(sp.x, sp.y - sp.h * 0.6, "smoke", 8);
     }
   }
 
@@ -388,6 +449,14 @@ export function createScene(root, fuelEl) {
     drawSky(p);
     drawSkyline(p);
     drawRoad(p);
+    // the countdown, made easy to read: a danger strip down the lane that deepens as time runs out
+    // (the pulsing hazard sign over the obstacle was removed: it was too distracting)
+    const wo = S.obs;
+    if (wo && wo.mode === "timer" && wo.z > Z_CAR + 0.2) {
+      const frac = wo.frac ?? 1, a = 0.07 + 0.3 * (1 - frac);
+      ctx.fillStyle = `rgba(255,60,40,${a})`;
+      ctx.beginPath(); ctx.moveTo(X(-0.28, Z_CAR + 0.1), Y(Z_CAR + 0.1)); ctx.lineTo(X(0.28, Z_CAR + 0.1), Y(Z_CAR + 0.1)); ctx.lineTo(X(0.28, wo.z), Y(wo.z)); ctx.lineTo(X(-0.28, wo.z), Y(wo.z)); ctx.closePath(); ctx.fill();
+    }
     // scenery, traffic and the obstacle, far to near
     const list = [];
     for (const it of S.items) list.push({ z: it.wz - S.camZ, it });
@@ -400,14 +469,6 @@ export function createScene(root, fuelEl) {
       else if (e.c) { ctx.globalAlpha = e.c.fade ? Math.max(0, e.c.fade) : 1; drawSprite(trafficImg(e.c.color, e.c.van), e.c.lane * 0.667, e.z, 0.8); ctx.globalAlpha = 1; }
       else drawObstacle(e.o, e.z);
     }
-    // the countdown, made easy to read: a danger strip down the lane that deepens as time runs out
-    // (the pulsing hazard sign over the obstacle was removed: it was too distracting)
-    const wo = S.obs;
-    if (wo && wo.mode === "timer" && wo.z > Z_CAR + 0.2) {
-      const frac = wo.frac ?? 1, a = 0.07 + 0.3 * (1 - frac);
-      ctx.fillStyle = `rgba(255,60,40,${a})`;
-      ctx.beginPath(); ctx.moveTo(X(-0.28, Z_CAR + 0.1), Y(Z_CAR + 0.1)); ctx.lineTo(X(0.28, Z_CAR + 0.1), Y(Z_CAR + 0.1)); ctx.lineTo(X(0.28, wo.z), Y(wo.z)); ctx.lineTo(X(-0.28, wo.z), Y(wo.z)); ctx.closePath(); ctx.fill();
-    }
     // dusk and night darken everything except the car
     if (p.amb > 0.01) { ctx.fillStyle = `rgba(4,8,34,${p.amb})`; ctx.fillRect(0, 0, W, H); }
     drawPlayer(p);
@@ -419,7 +480,8 @@ export function createScene(root, fuelEl) {
     for (const q of S.particles) {
       const t = q.life / q.max;
       if (q.type === "smoke") { ctx.fillStyle = `rgba(60,60,66,${0.5 * (1 - t)})`; ctx.beginPath(); ctx.arc(q.x, q.y, q.r * (1 + t * 1.4), 0, 7); ctx.fill(); }
-      else if (q.type === "blood") { ctx.strokeStyle = `rgba(${170 - t * 40},14,24,${1 - t * 0.6})`; ctx.lineWidth = q.r * (1 - t * 0.4); ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x - q.vx * 0.035, q.y - q.vy * 0.035); ctx.stroke(); } // a short streak, not a ball
+      else if (q.type === "dust") { ctx.fillStyle = `rgba(${150 + q.tone * 30},${138 + q.tone * 22},${120 + q.tone * 14},${0.36 * (1 - t)})`; ctx.beginPath(); ctx.arc(q.x, q.y, q.r * (1 + t * 1.5), 0, 7); ctx.fill(); }
+      else if (q.type === "chip") { ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.fillStyle = q.tone < 0.5 ? "#8b8c94" : "#6e5f52"; ctx.globalAlpha = 1 - t * t; ctx.fillRect(-q.r, -q.r * 0.7, q.r * 2, q.r * 1.4); ctx.restore(); }
       else { ctx.fillStyle = `rgba(255,${200 - t * 120},60,${1 - t})`; ctx.fillRect(q.x, q.y, q.r * 2, q.r * 2); }
     }
     ctx.restore();
@@ -435,7 +497,7 @@ export function createScene(root, fuelEl) {
         ctx.fillStyle = S.cap.bad ? "#ff5a4a" : "#6dff9c"; ctx.fillText(S.cap.text, cx + S.px * rw / Z_CAR, y); ctx.restore();
       }
     }
-    if (S.flash > 0.02) { ctx.fillStyle = `rgba(255,70,50,${S.flash * 0.45})`; ctx.fillRect(0, 0, W, H); }
+    if (S.flash > 0.02) { ctx.fillStyle = `rgba(255,200,120,${S.flash * 0.4})`; ctx.fillRect(0, 0, W, H); }
   }
 
   function say(text, bad = false) { S.cap = text ? { text, bad, t0: S.t } : null; }
@@ -448,7 +510,8 @@ export function createScene(root, fuelEl) {
     setDamage(n) { S.damage = clamp(n | 0, 0, 7); img(S.car, { damage: S.damage, farmer: true }); },
     // A question has started: put an obstacle on the horizon. It reaches the car when the time is up.
     beginQuestion({ startedAt, durationMs, index = 0 }) {
-      S.obs = { kind: OBSTACLES[index % OBSTACLES.length], mode: "timer", z: Z_START, startedAt, durationMs, held: false, frac: 1 };
+      const level = (index % 7) + 1;
+      S.obs = { kind: "pothole" + level, level, mode: "timer", z: Z_START, startedAt, durationMs, held: false, frac: 1 };
       S.targetX = 0;
     },
     hold() { const o = S.obs; if (o && o.mode === "timer") { o.heldFrac = clamp(1 - (Date.now() - o.startedAt) / o.durationMs, 0, 1); o.held = true; } }, // answer submitted, being checked
@@ -466,7 +529,7 @@ export function createScene(root, fuelEl) {
         if (REDUCED) S.px = S.targetX; // calm: swerve instantly, no speed boost or flames
         else { S.boost = Math.max(S.boost, 0.12 + spaces * 0.085); S.flame = spaces >= 4 ? 1 : 0; }
       } else {
-        o.pendingDamage = clamp(damage, 0, 7); // the splat shows up on the car when it actually hits
+        o.pendingDamage = clamp(damage, 0, 7); // the scuffs show up on the car when it actually hits
         if (REDUCED) { impact(o); }
       }
     },

@@ -30,7 +30,7 @@ export const PIECE_ODDS = { alien: 50, stranger: 28, neighbor: 14, joe: 6, johnd
 // The Rusty Hatchback and the prestige Midnight Monster Tractor give none.
 const MULT = { commuter: 1, zippy: 2, wagon: 4, pickup: 8, coupe: 17, muscle: 35, rally: 70, luxe: 143, sports: 289, super: 588, hyper: 1194, rocket: 2424, gold: 4924, hover: 10000, tractor: 20000 };
 CARS.forEach((c) => { c.mult = MULT[c.id] || 0; });
-// What one crash costs in repairs with this car. Every car in a tier pays the same price per crash (set Nov 18, 2026):
+// What one pothole hit costs in repairs with this car. Every car in a tier pays the same price per hit (set Nov 18, 2026):
 // Alien $25, Stranger $50, Neighbor $100, Average Joe $200, John Doe $500.
 // If a repair costs more than your cash, your cash goes negative (you're in debt).
 const TIER_REPAIR = { alien: 25, stranger: 50, neighbor: 100, joe: 200, johndoe: 500 };
@@ -79,8 +79,8 @@ function wheels(s, dim = false) {
 }
 
 function lamps(s, c, broken) {
-  const red = "#ff3b3b", dead = "#4a1818";
-  const L = broken >= 1 ? dead : red; // left light dies at damage 2
+  const red = "#ff3b3b", dead = "#25272c"; // a dead light is dark grey
+  const L = broken >= 1 ? dead : red; // the left light dies at damage 5
   const R = broken >= 2 ? dead : red;
   const y = s.bt + 6, x1 = 100 - s.bx + 6, x2 = 100 + s.bx - 6;
   switch (s.lamp) {
@@ -108,82 +108,109 @@ function spoiler(kind, s, c) {
   return "";
 }
 
-// The blood on the end-screen car: a red cover growing from the nose backwards with every crash (levels 1 to 7; 7 is the whole
-// car). It is a red copy of the car's own outline (so it follows any car's shape) shown through a mask: a wavy, curved front
-// edge with a few tongues reaching back, plus a spray of tiny specks and flecks on the part that is not covered yet.
-let bloodN = 0;
-function bloodCover(id, level) {
-  if (level < 1) return "";
-  const n = ++bloodN, X0 = 10, X1 = 232, f1 = (v) => v.toFixed(1);
-  let mask = "";
-  if (level < 7) {
-    let seed = 4242 + level * 977;
-    const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
-    const xb = X1 - (level / 7) * (X1 - X0 + 8), ph1 = rnd() * 6, ph2 = rnd() * 6;
-    const tongues = [0, 1, 2, 3].map(() => ({ yc: 8 + rnd() * 84, w: 5 + rnd() * 5, len: 10 + rnd() * 20 }));
-    const pts = [];
-    for (let y = -10; y <= 112; y += 4) {
-      let e = xb + 7 * Math.sin(y * 0.11 + ph1) + 4 * Math.sin(y * 0.29 + ph2);
-      for (const t of tongues) e -= t.len * Math.exp(-(((y - t.yc) / t.w) ** 2));
-      pts.push([Math.min(e, X1 + 6), y]);
-    }
-    let d = `M${X1 + 30} -10 L${f1(pts[0][0])} -10`;
-    for (let i = 1; i < pts.length; i++) { const m = [(pts[i - 1][0] + pts[i][0]) / 2, (pts[i - 1][1] + pts[i][1]) / 2]; d += ` Q${f1(pts[i - 1][0])} ${f1(pts[i - 1][1])} ${f1(m[0])} ${f1(m[1])}`; }
-    d += ` L${X1 + 30} 112Z`;
-    let spatter = "";
-    for (let i = 0; i < 90; i++) { // tiny specks, thick near the red and thinning out towards the back
-      const dist = -Math.log(1 - rnd()) * (14 + level * 4), x = xb - 4 - dist, y = rnd() * 100;
-      if (x < X0 - 6) continue;
-      const r = 0.55 + rnd() * rnd() * 1.6, big = i % 11 === 0 && dist < 22 ? 1.6 : 1;
-      spatter += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(r * (1 + rnd() * 1.4) * big)}" ry="${f1(r * big)}" transform="rotate(${Math.round(rnd() * 60 - 30)} ${f1(x)} ${f1(y)})"/>`;
-    }
-    mask = `<mask id="bm${n}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="290" height="140"><g fill="#fff"><path d="${d}"/>${spatter}</g></mask>`;
+// ---- pothole damage ----
+// Every pothole scuffs the car a little more. Levels 0..7 are cumulative (level N keeps everything from the levels below):
+//  1 mud splash + road grime + light scratches   2 scraped bumper + cracked windshield   3 dented panel with shadow/highlight
+//  4 scraped, bent wheel arch + missing hubcap   5 cracked headlight + dead tail light + smoke   6 loose bumper hanging at an angle,
+//  crumpled hood, rust flecks   7 flat tire, crumpled door, bare-metal scrapes everywhere: a beat-up wreck, still the same car.
+// Only greys, browns (mud), shadows, white scratch lines, light metal and a little rust orange: no red damage anywhere.
+const rng = (seed) => () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+const n1 = (v) => Math.round(v * 10) / 10;
+const MUD = ["#6b4a2b", "#51381f", "#8a6a44", "#3f2d1a"];
+
+// a small irregular blob (mud, dirt)
+function blob(x, y, r, rnd, fill) {
+  const n = 7, p = [];
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = r * (0.65 + rnd() * 0.7); p.push([x + Math.cos(a) * k, y + Math.sin(a) * k * 0.8]); }
+  const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let d = `M${n1(m(p[n - 1], p[0])[0])} ${n1(m(p[n - 1], p[0])[1])}`;
+  for (let i = 0; i < n; i++) { const q = m(p[i], p[(i + 1) % n]); d += ` Q${n1(p[i][0])} ${n1(p[i][1])} ${n1(q[0])} ${n1(q[1])}`; }
+  return `<path d="${d}Z" fill="${fill}"/>`;
+}
+// dirt flung up from the road: specks thick near the bottom line yb, thinning upwards, plus a few grime streaks
+function mud(x0, x1, yb, h, seed, n = 24, up = true) {
+  const rnd = rng(seed); let s = "", st = "";
+  for (let i = 0; i < n; i++) {
+    const x = x0 + rnd() * (x1 - x0), y = up ? yb - rnd() * rnd() * h : yb + rnd() * h;
+    s += blob(x, y, 0.7 + rnd() * rnd() * 2.6, rnd, MUD[i % 4]);
   }
-  return `<defs><filter id="bf${n}" x="-5%" y="-5%" width="110%" height="110%"><feFlood flood-color="#c4121e" flood-opacity=".86"/><feComposite in2="SourceAlpha" operator="in"/></filter>${mask}</defs>`
-    + `<g class="blood"${level < 7 ? ` mask="url(#bm${n})"` : ""}><use href="#${id}" xlink:href="#${id}" filter="url(#bf${n})"/></g>`;
+  for (let i = 0; i < Math.max(2, n / 7 | 0); i++) { const x = x0 + rnd() * (x1 - x0), l = h * (0.5 + rnd() * 0.7); st += `M${n1(x)} ${n1(yb)} q${n1(rnd() * 3 - 1.5)} ${n1(-l * 0.5)} ${n1(rnd() * 4 - 2)} ${n1(-l)}`; }
+  return `<g opacity=".82">${s}<path d="${st}" stroke="#5b4025" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round" fill="none"/></g>`;
+}
+// thin white scratch lines with a dark edge
+function scratches(x, y, w, h, seed, n) {
+  const rnd = rng(seed); let a = "", b = "";
+  for (let i = 0; i < n; i++) {
+    const x1 = x + rnd() * w, y1 = y + rnd() * h, l = 6 + rnd() * 12, an = (rnd() * 50 - 25) * Math.PI / 180;
+    const dx = Math.cos(an) * l, dy = Math.sin(an) * l;
+    a += `M${n1(x1)} ${n1(y1)} l${n1(dx)} ${n1(dy)}`; b += `M${n1(x1)} ${n1(y1 + 1)} l${n1(dx)} ${n1(dy)}`;
+  }
+  return `<path d="${b}" stroke="#000" stroke-opacity=".3" stroke-width=".8" fill="none"/><path d="${a}" stroke="#fff" stroke-opacity=".8" stroke-width=".9" stroke-linecap="round" fill="none"/>`;
+}
+// a patch where the paint is scraped off down to light bare metal
+function metal(x, y, w, h, seed) {
+  const rnd = rng(seed), p = [];
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; p.push([x + w / 2 + Math.cos(a) * w / 2 * (0.7 + rnd() * 0.4), y + h / 2 + Math.sin(a) * h / 2 * (0.7 + rnd() * 0.4)]); }
+  const pl = p.map((q) => `${n1(q[0])},${n1(q[1])}`).join(" "), sh = p.map((q) => `${n1(q[0] + 0.8)},${n1(q[1] + 1)}`).join(" ");
+  let lines = "";
+  for (let i = 0; i < 3; i++) { const yy = y + h * (0.25 + i * 0.25); lines += `M${n1(x + w * 0.15)} ${n1(yy)} L${n1(x + w * 0.85)} ${n1(yy + rnd() * 2 - 1)}`; }
+  return `<polygon points="${sh}" fill="#000" fill-opacity=".35" stroke-linejoin="round"/><polygon points="${pl}" fill="#b9bec7" stroke="#6f747d" stroke-width=".8" stroke-linejoin="round"/><path d="${lines}" stroke="#e8ebf0" stroke-width=".8" fill="none" stroke-opacity=".85"/><path d="M${n1(x + 1)} ${n1(y + h)} h${n1(w * 0.7)}" stroke="#4a4e57" stroke-width=".8" stroke-opacity=".6"/>`;
+}
+// a dent: shadow in the middle, highlight on one edge and a dark rim on the other
+function dent(cx, cy, rx, ry) {
+  return `<ellipse cx="${n1(cx + 1)}" cy="${n1(cy + 1)}" rx="${rx}" ry="${ry}" fill="#000" fill-opacity=".24"/>`
+    + `<path d="M${n1(cx - rx)} ${n1(cy)} A${rx} ${ry} 0 0 1 ${n1(cx)} ${n1(cy - ry)}" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" fill="none" stroke-linecap="round"/>`
+    + `<path d="M${n1(cx + rx)} ${n1(cy)} A${rx} ${ry} 0 0 1 ${n1(cx)} ${n1(cy + ry)}" stroke="#000" stroke-opacity=".55" stroke-width="1.6" fill="none" stroke-linecap="round"/>`
+    + `<path d="M${n1(cx - rx * 0.6)} ${n1(cy + ry * 0.2)} l${n1(rx * 1.1)} ${n1(-ry * 0.5)}" stroke="#000" stroke-opacity=".3" stroke-width="1" fill="none"/>`;
+}
+// a spider-web crack in glass or paint, centred on the impact point; k = size
+function crack(x, y, k = 1) {
+  const rays = [[-14, -9], [2, -13], [15, -5], [13, 9], [-3, 14], [-15, 6]];
+  let d = "";
+  rays.forEach(([dx, dy], i) => { const m = 0.5 + (i % 3) * 0.12; d += `M${n1(x)} ${n1(y)} l${n1(dx * k * m)} ${n1(dy * k * m)} l${n1(dx * k * (1 - m) * 0.8 + (i % 2 ? 2 : -2))} ${n1(dy * k * (1 - m) * 0.8)}`; });
+  d += `M${n1(x - 7 * k)} ${n1(y - 3 * k)} L${n1(x - 2 * k)} ${n1(y - 7 * k)} L${n1(x + 6 * k)} ${n1(y - 4 * k)}`;
+  return `<path d="${d}" stroke="#000" stroke-opacity=".45" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(.7 .7)"/><path d="${d}" stroke="#fff" stroke-opacity=".92" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+// grey smoke puffs drifting up and back from (x, y)
+function smokePuffs(x, y, k = 1) {
+  return [[0, 0, 7, "#6a6e76", 0.65], [-7, -11, 9, "#7b7f87", 0.55], [-15, -24, 11, "#8d9199", 0.45], [-26, -38, 13, "#a0a4ab", 0.32]].slice(0, 3 + (k > 1 ? 1 : 0))
+    .map(([dx, dy, r, c, o]) => `<circle cx="${n1(x + dx * k)}" cy="${n1(y + dy * k)}" r="${n1(r * k)}" fill="${c}" fill-opacity="${o}"/>`).join("");
+}
+// rust-orange flecks
+function rust(x0, x1, y0, y1, seed, n) {
+  const rnd = rng(seed); let s = "";
+  for (let i = 0; i < n; i++) s += `<circle cx="${n1(x0 + rnd() * (x1 - x0))}" cy="${n1(y0 + rnd() * (y1 - y0))}" r="${n1(0.6 + rnd() * 1.1)}" fill="${i % 2 ? "#a2551f" : "#7a3a14"}"/>`;
+  return `<g opacity=".85">${s}</g>`;
 }
 
-// A blood splat centred on (x, y): an irregular blob, thin spray streaks and a few drips running down. The shape is drawn from
-// the position, so every splat is a little different but always the same for the same spot (the car image is cached).
-function splat(x, y, r) {
-  r *= 1.2;
-  let seed = (Math.round(x * 73 + y * 131 + r * 17) >>> 0) || 7;
-  const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
-  const f = (n) => n.toFixed(1);
-  const n = 11, pts = [];
-  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, k = r * (0.62 + rnd() * 0.78); pts.push([x + Math.cos(a) * k, y + Math.sin(a) * k * 0.82]); }
-  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-  let d = `M${f(mid(pts[n - 1], pts[0])[0])} ${f(mid(pts[n - 1], pts[0])[1])}`;
-  for (let i = 0; i < n; i++) { const m = mid(pts[i], pts[(i + 1) % n]); d += ` Q${f(pts[i][0])} ${f(pts[i][1])} ${f(m[0])} ${f(m[1])}`; }
-  let sprays = "", drips = "";
-  for (let i = 0; i < 6; i++) { const a = rnd() * Math.PI * 2, r0 = r * (1.2 + rnd() * 0.25), r1 = r0 + r * (0.14 + rnd() * 0.18); // short flecks, detached from the blob
-    sprays += `M${f(x + Math.cos(a) * r0)} ${f(y + Math.sin(a) * r0 * 0.82)} L${f(x + Math.cos(a) * r1)} ${f(y + Math.sin(a) * r1 * 0.82)}`; }
-  for (let i = 0; i < 3; i++) { const dx = (i - 1) * r * 0.5 + (rnd() - 0.5) * r * 0.3, w = r * (0.1 + rnd() * 0.07), len = r * (0.9 + rnd() * 1.4), y0 = y + r * 0.3;
-    drips += `M${f(x + dx - w)} ${f(y0)} L${f(x + dx + w)} ${f(y0)} L${f(x + dx + w * 0.45)} ${f(y0 + len)} L${f(x + dx - w * 0.45)} ${f(y0 + len)}Z`; }
-  return `<g fill="#a80f1a" stroke="#6e0a11" stroke-width=".7" stroke-linejoin="round"><path d="${drips}"/><path d="${d}Z"/></g>`
-    + `<path d="${sprays}" stroke="#a80f1a" stroke-width="${f(r * 0.2)}" stroke-linecap="round" fill="none"/>`
-    + `<ellipse cx="${f(x + r * 0.05)}" cy="${f(y + r * 0.08)}" rx="${f(r * 0.5)}" ry="${f(r * 0.36)}" fill="#7d0b14" opacity=".75"/>`
-    + `<ellipse cx="${f(x - r * 0.28)}" cy="${f(y - r * 0.3)}" rx="${f(r * 0.3)}" ry="${f(r * 0.13)}" fill="#e0323c" opacity=".8" transform="rotate(-25 ${f(x - r * 0.28)} ${f(y - r * 0.3)})"/>`;
-}
-
-// Cracks, scorch marks, blood splats and a dead tail light, getting worse with each crash (damage 1 to 4).
+// The rear view of the car on the road, getting worse with every pothole (damage 1 to 7).
 function damageMarks(s, damage) {
   if (damage < 1) return "";
-  const cx = 100, wy = s.ct + 6;
-  let out = `<g stroke="#ffffff" stroke-opacity=".85" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M${cx - 6} ${wy} L${cx + 2} ${wy + 12} L${cx - 3} ${wy + 20} M${cx + 2} ${wy + 12} L${cx + 16} ${wy + 8}"/></g>` + splat(cx - 14, wy + 8, 12);
-  if (damage >= 2) {
-    out += splat(cx + 24, s.bt + 22, 10);
-    out += `<g stroke="#ffffff" stroke-opacity=".8" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M${cx - 26} ${wy + 2} L${cx - 14} ${wy + 14} L${cx - 20} ${wy + 22} M${cx + 22} ${wy + 4} L${cx + 12} ${wy + 16}"/></g>`;
-    out += `<polygon points="${100 + s.bx - 26},${s.bt + 16} ${100 + s.bx - 4},${s.bt + 12} ${100 + s.bx - 8},${s.bb - 4} ${100 + s.bx - 30},${s.bb - 6}" fill="#000" fill-opacity=".35"/>`;
-    out += `<path d="M${100 - s.bx + 14} ${s.bt + 22} l14 6 M${100 - s.bx + 18} ${s.bt + 30} l16 4" stroke="#000" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>`;
+  const cx = 100, wy = s.ct + 6, L = 100 - s.bx, R = 100 + s.bx, W = 2 * s.bx, d = Math.min(7, damage), seed = s.bx * 7 + s.bt;
+  let o = mud(L + 3, R - 3, s.bb + 1, 17, seed, 18 + d * 3) + scratches(L + 8, s.bt + 6, W - 16, 24, seed + 1, 3 + d); // 1
+  if (d >= 2) o += crack(cx - 8, wy + 8, 1) + metal(L + 9, s.bb - 8, 24, 6, seed + 2) + scratches(R - 40, s.bb - 9, 34, 6, seed + 3, 4); // 2
+  if (d >= 3) o += dent(R - 24, s.bt + 22, 15, 9) + scratches(R - 40, s.bt + 14, 30, 16, seed + 4, 4); // 3
+  if (d >= 4) { // scraped, bent wheel arches at the low corners
+    o += `<path d="M${L + 1} ${s.bb - 20} Q${L + 12} ${s.bb - 26} ${L + 20} ${s.bb - 14}" stroke="#000" stroke-opacity=".55" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+      + metal(L + 2, s.bb - 20, 14, 8, seed + 5) + `<path d="M${R - 1} ${s.bb - 20} Q${R - 10} ${s.bb - 24} ${R - 16} ${s.bb - 12}" stroke="#000" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>`
+      + crack(cx + 12, wy + 14, 0.8);
   }
-  if (damage >= 3) {
-    out += splat(cx - 4, s.bb - 18, 11);
-    out += `<rect x="${100 - s.bx + 8}" y="${s.bb - 11}" width="${2 * s.bx - 16}" height="9" rx="2" fill="#2b2d33" transform="rotate(3 100 ${s.bb})"/>`;
-    out += `<ellipse cx="100" cy="${s.bt + 10}" rx="${s.bx - 18}" ry="9" fill="#000" fill-opacity=".38"/>`;
+  if (d >= 5) { // wobbly flat-ish tire on the left, rust flecks
+    if (s.cw) o += `<ellipse cx="${L - 1 + 12}" cy="107" rx="16" ry="4.5" fill="#14161c"/><path d="M${L - 4} 104 q12 5 26 0" stroke="#3a3d46" stroke-width="1.4" fill="none"/>`;
+    o += rust(L + 4, R - 4, s.bt + 14, s.bb - 4, seed + 6, 9) + mud(L + 3, R - 3, s.bt + 24, 14, seed + 7, 8, false);
   }
-  if (damage >= 4) out += splat(cx + 4, wy + 14, 16) + `<g stroke="#ffffff" stroke-opacity=".8" stroke-width="1.4" fill="none"><path d="M${cx - 34} ${wy + 8} L${cx - 20} ${wy + 24} M${cx + 30} ${wy + 6} L${cx + 18} ${wy + 24}"/></g><polygon points="${100 - s.bx},${s.bb - 20} ${100 - s.bx + 18},${s.bb - 26} ${100 - s.bx + 14},${s.bb - 2} ${100 - s.bx},${s.bb}" fill="#000" fill-opacity=".4"/>`;
-  return out;
+  if (d >= 6) { // the bumper has come loose on one side and hangs at an angle
+    o += `<rect x="${L + 3}" y="${s.bb - 10}" width="${W * 0.46}" height="10" fill="#0b0c10" opacity=".85"/>`
+      + `<g transform="rotate(9 ${cx - 4} ${s.bb - 5})"><rect x="${L + 5}" y="${s.bb - 3}" width="${W * 0.5}" height="9" rx="3" fill="#2f3138" stroke="#5c606b" stroke-width="1"/><path d="M${L + 9} ${s.bb} h${W * 0.38}" stroke="#8a8f99" stroke-opacity=".6" stroke-width="1"/></g>`
+      + dent(L + 26, s.bt + 20, 12, 7);
+  }
+  if (d >= 7) { // a beat-up wreck: crumpled panel, more bare metal, more cracks and grime
+    o += `<path d="M${cx - 6} ${s.bt + 6} l10 8 -4 9 12 6 M${cx - 30} ${s.bt + 12} l14 5" stroke="#000" stroke-opacity=".5" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+      + dent(cx - 12, s.bt + 24, 18, 8) + metal(cx + 4, s.bt + 6, 18, 8, seed + 8) + metal(R - 20, s.bb - 20, 14, 9, seed + 9)
+      + crack(cx + 18, s.bt + 8, 0.7) + scratches(L + 6, s.bt + 4, W - 12, 34, seed + 10, 8) + rust(L + 4, R - 4, s.bt + 6, s.bb - 6, seed + 11, 12)
+      + mud(L + 3, R - 3, s.bb - 3, 24, seed + 12, 22);
+  }
+  return o;
 }
 
 function normalCar(car, damage, f = "") {
@@ -208,7 +235,7 @@ function normalCar(car, damage, f = "") {
     <path d="M${cx - s.bx + 3} ${s.bt + 4} H${cx + s.bx - 3}" stroke="${light(c, 0.5)}" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
     ${stripes}${accent}${rust}
     <rect x="${cx - s.bx + 4}" y="${s.bb - 10}" width="${2 * s.bx - 8}" height="10" rx="3" fill="${dark(c, 0.55)}"/>
-    ${lamps(s, c, damage >= 2 ? 2 : damage >= 1 ? 0 : -1)}
+    ${lamps(s, c, damage >= 5 ? 1 : -1)}
     <rect x="${cx - 14}" y="${s.bt + 16}" width="28" height="12" rx="2" fill="#f4f4ee"/><rect x="${cx - 10}" y="${s.bt + 19}" width="20" height="2" fill="#9aa"/>
     ${exhaust(s)}${neon}${sparkle}${damageMarks(s, damage)}`;
 }
@@ -256,7 +283,7 @@ function tractor(car, damage, f = "") {
     <rect x="22" y="40" width="40" height="70" rx="12" fill="#14161c"/><rect x="138" y="40" width="40" height="70" rx="12" fill="#14161c"/>
     ${[48, 60, 72, 84, 96].map((yy) => `<rect x="24" y="${yy}" width="36" height="4" rx="2" fill="#2b2f3a"/><rect x="140" y="${yy}" width="36" height="4" rx="2" fill="#2b2f3a"/>`).join("")}
     <circle cx="42" cy="75" r="11" fill="${y}"/><circle cx="42" cy="75" r="4" fill="${dark(y, 0.4)}"/><circle cx="158" cy="75" r="11" fill="${y}"/><circle cx="158" cy="75" r="4" fill="${dark(y, 0.4)}"/>
-    <rect x="68" y="76" width="9" height="8" rx="2" fill="${damage >= 2 ? "#4a1818" : "#ff3b3b"}"/><rect x="123" y="76" width="9" height="8" rx="2" fill="#ff3b3b"/>
+    <rect x="68" y="76" width="9" height="8" rx="2" fill="${damage >= 5 ? "#25272c" : "#ff3b3b"}"/><rect x="123" y="76" width="9" height="8" rx="2" fill="#ff3b3b"/>
     <rect x="92" y="96" width="16" height="10" rx="2" fill="#2b2f3a"/><circle cx="100" cy="101" r="3" fill="#8f98a6"/>
     ${damageMarks({ bx: 50, bt: 66, bb: 96, ct: 36 }, damage)}`;
 }
@@ -275,7 +302,7 @@ function monster(car, damage, f = "") {
     <rect x="46" y="56" width="108" height="30" rx="6" fill="${c}"/><rect x="46" y="76" width="108" height="5" fill="${y}"/>
     <rect x="86" y="86" width="28" height="22" fill="#2b2f3a"/><rect x="70" y="100" width="60" height="6" rx="3" fill="#3a3f4b"/>
     ${tire(4)}${tire(150)}
-    <rect x="58" y="62" width="10" height="9" rx="2" fill="${damage >= 2 ? "#4a1818" : "#ff3b3b"}"/><rect x="132" y="62" width="10" height="9" rx="2" fill="#ff3b3b"/>
+    <rect x="58" y="62" width="10" height="9" rx="2" fill="${damage >= 5 ? "#25272c" : "#ff3b3b"}"/><rect x="132" y="62" width="10" height="9" rx="2" fill="#ff3b3b"/>
     ${damageMarks({ bx: 46, bt: 56, bb: 86, ct: 28 }, damage)}`;
 }
 
@@ -340,10 +367,10 @@ function farmerRearFor(c) {
   return farmerRear(86, 52, p); // monster
 }
 
-// The car as an SVG string. damage 0..4 adds cracks, scorch and a dead tail light.
+// The car as an SVG string. damage 0..7: pothole scuffs, dirt, cracks, dents, a hanging bumper and a dead tail light.
 export function carSVG(car, { damage = 0, farmer = false } = {}) {
   const c = typeof car === "string" ? carById(car) : car;
-  const d = Math.max(0, Math.min(4, damage | 0)); // the car on the road keeps its cracks and splats, up to 4
+  const d = Math.max(0, Math.min(7, damage | 0)); // the car on the road shows all 7 levels of pothole damage
   const f = farmer ? farmerRearFor(c) : "";
   const inner = c.shape === "pickup" ? pickup(c, d, f) : c.shape === "rocket" ? rocket(c, d, f) : c.shape === "hover" ? hover(c, d, f) : c.shape === "tractor" ? tractor(c, d, f) : c.shape === "monster" ? monster(c, d, f) : normalCar(c, d, f);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 128" width="200" height="128">${inner}</svg>`;
@@ -351,8 +378,8 @@ export function carSVG(car, { damage = 0, farmer = false } = {}) {
 export const carDataURI = (car, opts) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(carSVG(car, opts));
 
 // ---------- side view (used by the end-of-game repair scene) ----------
-// The car faces right. Damage comes in four layers (class d1..d4) so they can be repaired one by one:
-// d1 cracked windshield, d2 scorched hood + dead headlight, d3 hanging bumper + smoke, d4 crumpled nose + flat tire.
+// The car faces right. Pothole damage comes in seven layers (<g class="dmg d1"> .. d7, level N has d1..dN) so the repair
+// scene can take them off one by one, d7 first. d5 includes the grey smoke.
 const SIDE = {
   hatch: { cab: [[56, 50], [66, 26], [138, 26], [172, 50]], lo: 50, hi: 74 },
   sedan: { cab: [[60, 50], [84, 26], [148, 26], [176, 50]], lo: 50, hi: 74 },
@@ -368,35 +395,58 @@ const SIDE = {
 };
 const pts = (a) => a.map((p) => p.join(",")).join(" ");
 
-let sideSmoke = "";
-function sideDamage(front, d) {
-  // front = x of the nose
-  const hood = front - 40;
-  const layers = [`<g class="dmg d1"><path d="M${front - 62} 32 L${front - 52} 40 L${front - 58} 46 M${front - 52} 40 L${front - 40} 38" stroke="#fff" stroke-opacity=".9" stroke-width="2" fill="none" stroke-linecap="round"/></g>`, `<g class="dmg d2"><ellipse cx="${hood}" cy="52" rx="26" ry="6" fill="#000" fill-opacity=".45"/><circle cx="${front - 6}" cy="58" r="5" fill="#2a1313"/></g>`, `<g class="dmg d3"><rect x="${front - 6}" y="66" width="26" height="7" rx="2" fill="#2b2d33" transform="rotate(14 ${front - 6} 66)"/>
-</g>`, `<g class="dmg d4"><polygon points="${front - 18},54 ${front + 4},60 ${front + 2},74 ${front - 22},72" fill="#000" fill-opacity=".5"/><path d="M${front - 30} 56 l12 8 M${front - 26} 66 l14 -4" stroke="#000" stroke-opacity=".5" stroke-width="2"/></g>`];
-  if (d >= 3) sideSmoke = `<g class="dmg d3"><circle cx="${hood}" cy="40" r="9" fill="#555" fill-opacity=".6"/><circle cx="${hood - 10}" cy="28" r="12" fill="#666" fill-opacity=".5"/><circle cx="${hood - 18}" cy="12" r="14" fill="#777" fill-opacity=".4"/></g>`; // drawn after the red so it stays grey
-  return layers.slice(0, d).join("");
+// Pothole damage on the side view. g describes where things are on this car: front/rear x of the body, top/bot y of the body,
+// body extent bx0..bx1, wheels [rear, front] as {x,y,r}, ws = windshield centre, door = a flat panel, hood = a spot on the hood,
+// hl = headlight, tl = tail light. Returns one self-contained group per level (class "dmg dN", N = 1..d) so the repair scene
+// can remove them one by one from the worst down to level 1. Level 5 also holds the (grey) smoke.
+function sideDamage(g, d) {
+  const { front, top, bot, bx0, bx1, wheels: [rw, fw], ws, door, hood, hl, tl } = g, seed = Math.round(front * 3 + top * 7 + bx0);
+  const wheelMud = (w, sd) => mud(w.x - w.r * 1.3, w.x + w.r * 0.2, w.y - w.r * 0.2, w.r * 1.3, sd, 8);
+  const G = [];
+  G[1] = mud(bx0 + 4, bx1 - 4, bot, 14, seed, 34) + wheelMud(rw, seed + 1) + wheelMud(fw, seed + 2) + scratches(door.x - 30, door.y - 6, 60, 14, seed + 3, 4) + scratches(hood.x - 12, hood.y - 4, 28, 8, seed + 4, 2);
+  G[2] = crack(ws.x, ws.y, 1) + metal(front - 16, bot - 12, 15, 8, seed + 5) + scratches(front - 30, bot - 10, 28, 8, seed + 6, 5);
+  G[3] = dent(door.x, door.y, 17, 9) + scratches(door.x - 24, door.y - 10, 40, 20, seed + 7, 4) + metal(door.x + 8, door.y + 3, 12, 6, seed + 8);
+  G[4] = `<path d="M${fw.x - fw.r - 4} ${fw.y} A${fw.r + 4} ${fw.r + 4} 0 0 1 ${fw.x - 3} ${fw.y - fw.r - 6} L${fw.x + 1} ${fw.y - fw.r - 2} A${fw.r + 4} ${fw.r + 4} 0 0 1 ${fw.x + fw.r + 4} ${fw.y}" stroke="#2a2c31" stroke-width="3.2" fill="none" stroke-linejoin="round"/>`
+    + metal(fw.x - fw.r - 2, fw.y - fw.r - 5, 12, 6, seed + 9) + scratches(fw.x - fw.r, fw.y - fw.r - 8, fw.r * 1.8, 8, seed + 10, 3)
+    + `<circle cx="${rw.x}" cy="${rw.y}" r="${n1(rw.r * 0.62)}" fill="#14161c"/><circle cx="${rw.x}" cy="${rw.y}" r="${n1(rw.r * 0.3)}" fill="#3a3d46"/>` // hubcap gone: bare dark hub with lug nuts
+    + [0, 1, 2, 3, 4].map((i) => `<circle cx="${n1(rw.x + Math.cos(i * 1.2566) * rw.r * 0.45)}" cy="${n1(rw.y + Math.sin(i * 1.2566) * rw.r * 0.45)}" r="${n1(rw.r * 0.07)}" fill="#8a8f99"/>`).join("");
+  G[5] = `<ellipse cx="${hl[0]}" cy="${hl[1]}" rx="6" ry="4.5" fill="#2b2d33"/>` + crack(hl[0] - 1, hl[1], 0.45) + `<ellipse cx="${tl[0]}" cy="${tl[1]}" rx="5" ry="4.5" fill="#1d1f24"/>` // cracked headlight, dead tail light
+    + smokePuffs(hood.x - 4, hood.y - 4, 1) + rust(hood.x - 24, hood.x + 10, hood.y - 2, hood.y + 8, seed + 11, 5);
+  G[6] = `<g transform="rotate(16 ${front - 22} ${bot - 8})"><rect x="${front - 22}" y="${bot - 8}" width="30" height="8" rx="3" fill="#2f3138" stroke="#6a6e78" stroke-width="1"/><path d="M${front - 18} ${bot - 4} h22" stroke="#8a8f99" stroke-opacity=".6"/></g>` // loose bumper hanging at an angle
+    + `<path d="M${hood.x - 20} ${hood.y + 1} l9 5 -3 5 11 3 M${hood.x - 4} ${hood.y - 3} l8 4" stroke="#000" stroke-opacity=".55" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` + dent(hood.x - 6, hood.y + 4, 14, 5) // crumpled hood
+    + rust(bx0 + 10, bx1 - 10, top + 6, bot - 4, seed + 12, 10);
+  G[7] = `<ellipse cx="${fw.x}" cy="${n1(fw.y + fw.r * 0.78)}" rx="${n1(fw.r * 1.3)}" ry="${n1(fw.r * 0.4)}" fill="#14161c"/><ellipse cx="${fw.x}" cy="${n1(fw.y + fw.r * 0.1)}" rx="${n1(fw.r * 0.62)}" ry="${n1(fw.r * 0.5)}" fill="#7d838e" transform="rotate(-8 ${fw.x} ${fw.y})"/><circle cx="${fw.x}" cy="${n1(fw.y + fw.r * 0.1)}" r="${n1(fw.r * 0.15)}" fill="#14161c"/>` // flat, sagging front tire
+    + `<path d="M${door.x - 16} ${door.y - 8} l12 7 -5 7 15 4 M${door.x + 10} ${door.y - 9} l-7 9 10 5" stroke="#000" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` + dent(door.x - 8, door.y + 2, 20, 10) // crumpled door
+    + metal(door.x - 26, door.y - 12, 16, 8, seed + 13) + metal(hood.x - 24, hood.y - 6, 16, 8, seed + 14) + metal(bx0 + 4, bot - 16, 14, 9, seed + 15)
+    + `<g transform="rotate(-10 ${bx0 + 14} ${bot - 4})"><rect x="${bx0 - 2}" y="${bot - 6}" width="26" height="7" rx="3" fill="#2f3138" stroke="#6a6e78" stroke-width="1"/></g>` // rear bumper sagging too
+    + smokePuffs(hood.x - 18, hood.y - 2, 1.3) + scratches(bx0 + 10, top + 2, bx1 - bx0 - 20, bot - top - 6, seed + 16, 9) + rust(bx0 + 6, bx1 - 6, top + 4, bot - 2, seed + 17, 14)
+    + mud(bx0 + 4, bx1 - 4, bot - 2, 22, seed + 18, 26);
+  let out = "";
+  for (let i = 1; i <= d; i++) out += `<g class="dmg d${i}">${G[i]}</g>`;
+  return out;
 }
 
 export function carSideSVG(car, { damage = 0, farmer = false } = {}) {
-  sideSmoke = "";
   const c = typeof car === "string" ? carById(car) : car;
-  const d = Math.max(0, Math.min(4, damage | 0)), blood = Math.max(0, Math.min(7, damage | 0));
+  const d = Math.max(0, Math.min(7, damage | 0));
   const wheel = (x, r = 13) => `<g><circle cx="${x}" cy="76" r="${r}" fill="#14161c"/><circle cx="${x}" cy="76" r="${r * 0.55}" fill="#9aa3b2"/><circle cx="${x}" cy="76" r="${r * 0.18}" fill="#14161c"/></g>`;
-  let inner;
+  let inner, g;
   if (c.shape === "rocket") {
     inner = `<path d="M18 64 Q18 46 44 44 H170 Q218 44 226 62 Q218 80 170 80 H44 Q18 80 18 64 Z" fill="${c.color}"/><path d="M18 64 L2 84 L40 78 Z M18 62 L2 42 L40 48 Z" fill="${c.accent}"/>
-      <ellipse cx="170" cy="58" rx="22" ry="8" fill="#7be7ff" opacity=".85"/><rect x="60" y="56" width="90" height="6" fill="${c.accent}"/>${wheel(70, 11)}${wheel(176, 11)}${sideDamage(226, d)}`;
+      <ellipse cx="170" cy="58" rx="22" ry="8" fill="#7be7ff" opacity=".85"/><rect x="60" y="56" width="90" height="6" fill="${c.accent}"/>${wheel(70, 11)}${wheel(176, 11)}`;
+    g = { front: 222, top: 46, bot: 79, bx0: 22, bx1: 218, wheels: [{ x: 70, y: 76, r: 11 }, { x: 176, y: 76, r: 11 }], ws: { x: 170, y: 58 }, door: { x: 110, y: 66 }, hood: { x: 206, y: 52 }, hl: [217, 62], tl: [30, 64] };
   } else if (c.shape === "hover") {
     inner = `<ellipse cx="120" cy="86" rx="92" ry="8" fill="${c.neon}" opacity=".45"/><path d="M14 70 Q14 54 40 52 L84 48 L104 28 H152 L184 48 Q226 52 226 66 Q226 76 214 76 H26 Q14 76 14 70 Z" fill="${c.color}"/>
-      <path d="M92 48 L108 32 H148 L172 48 Z" fill="#7be7ff" opacity=".85"/><rect x="26" y="72" width="188" height="4" rx="2" fill="${c.neon}"/><circle cx="60" cy="68" r="7" fill="${c.neon}"/><circle cx="188" cy="68" r="7" fill="${c.neon}"/>${sideDamage(226, d)}`;
+      <path d="M92 48 L108 32 H148 L172 48 Z" fill="#7be7ff" opacity=".85"/><rect x="26" y="72" width="188" height="4" rx="2" fill="${c.neon}"/><circle cx="60" cy="68" r="7" fill="${c.neon}"/><circle cx="188" cy="68" r="7" fill="${c.neon}"/>`;
+    g = { front: 222, top: 50, bot: 74, bx0: 18, bx1: 222, wheels: [{ x: 60, y: 68, r: 7 }, { x: 188, y: 68, r: 7 }], ws: { x: 150, y: 41 }, door: { x: 120, y: 60 }, hood: { x: 200, y: 54 }, hl: [219, 62], tl: [22, 64] };
   } else if (c.shape === "tractor") {
     inner = `<rect x="60" y="14" width="8" height="30" rx="3" fill="#2b2f3a"/><rect x="58" y="10" width="12" height="6" rx="2" fill="#14161c"/>
       <rect x="96" y="22" width="62" height="34" rx="4" fill="${c.color}"/><rect x="102" y="28" width="22" height="22" rx="2" fill="#9fe3ff" opacity=".85"/><rect x="128" y="28" width="24" height="22" rx="2" fill="#9fe3ff" opacity=".85"/>
       <rect x="92" y="18" width="70" height="6" rx="2" fill="${dark(c.color, 0.3)}"/>
       <path d="M150 44 H214 Q222 44 222 52 V66 H150 Z" fill="${c.color}"/><rect x="150" y="62" width="74" height="6" fill="${c.accent}"/>
       <circle cx="82" cy="62" r="30" fill="#14161c"/><circle cx="82" cy="62" r="18" fill="${c.accent}"/><circle cx="82" cy="62" r="6" fill="${dark(c.accent, 0.4)}"/>
-      <circle cx="196" cy="74" r="16" fill="#14161c"/><circle cx="196" cy="74" r="8" fill="${c.accent}"/>${sideDamage(224, d)}`;
+      <circle cx="196" cy="74" r="16" fill="#14161c"/><circle cx="196" cy="74" r="8" fill="${c.accent}"/>`;
+    g = { front: 220, top: 46, bot: 66, bx0: 100, bx1: 220, wheels: [{ x: 82, y: 62, r: 30 }, { x: 196, y: 74, r: 16 }], ws: { x: 140, y: 38 }, door: { x: 126, y: 46 }, hood: { x: 200, y: 50 }, hl: [219, 54], tl: [100, 30] };
   } else if (c.shape === "monster") {
     const big = (x) => `<circle cx="${x}" cy="68" r="27" fill="#0d0f13"/><circle cx="${x}" cy="68" r="21" fill="none" stroke="#2b2f3a" stroke-width="4" stroke-dasharray="5 4"/><circle cx="${x}" cy="68" r="12" fill="${c.accent}"/><circle cx="${x}" cy="68" r="4" fill="${dark(c.accent, 0.45)}"/>`;
     inner = `<rect x="70" y="2" width="7" height="22" rx="3" fill="${c.accent}"/>
@@ -404,7 +454,8 @@ export function carSideSVG(car, { damage = 0, farmer = false } = {}) {
       <rect x="94" y="12" width="64" height="26" rx="4" fill="${c.color}"/><rect x="100" y="17" width="22" height="16" rx="2" fill="#9fe3ff" opacity=".85"/><rect x="126" y="17" width="26" height="16" rx="2" fill="#9fe3ff" opacity=".85"/>
       <path d="M40 36 H214 Q224 36 224 46 V52 H40 Z" fill="${c.color}"/><rect x="40" y="48" width="186" height="4" fill="${c.accent}"/>
       <rect x="56" y="52" width="150" height="6" fill="#2b2f3a"/>
-      <rect x="216" y="40" width="8" height="6" rx="2" fill="#fff6c8"/>${big(70)}${big(190)}${sideDamage(224, d)}`;
+      <rect x="216" y="40" width="8" height="6" rx="2" fill="#fff6c8"/>${big(70)}${big(190)}`;
+    g = { front: 222, top: 37, bot: 57, bx0: 42, bx1: 222, wheels: [{ x: 70, y: 68, r: 27 }, { x: 190, y: 68, r: 27 }], ws: { x: 139, y: 25 }, door: { x: 126, y: 44 }, hood: { x: 200, y: 41 }, hl: [220, 43], tl: [46, 44] };
   } else {
     const s = SIDE[c.shape] || SIDE.sedan;
     const body = c.shape === "pickup"
@@ -417,8 +468,9 @@ export function carSideSVG(car, { damage = 0, farmer = false } = {}) {
       ${c.stripes ? `<rect x="14" y="${s.lo + 4}" width="214" height="5" fill="${c.stripes}"/>` : ""}
       ${c.spoiler ? `<rect x="14" y="${s.lo - 12}" width="22" height="4" rx="1" fill="${dark(c.color, 0.35)}"/><rect x="22" y="${s.lo - 8}" width="3" height="8" fill="${dark(c.color, 0.35)}"/>` : ""}
       <rect x="212" y="${s.lo + 4}" width="12" height="7" rx="2" fill="#fff6c8"/><rect x="14" y="${s.lo + 4}" width="7" height="8" rx="2" fill="#ff3b3b"/>
-      ${wheel(62)}${wheel(182)}${sideDamage(228, d)}`;
+      ${wheel(62)}${wheel(182)}`;
+    const w2 = win[2], w3 = win[3];
+    g = { front: 226, top: s.lo - 2, bot: s.hi, bx0: 16, bx1: 226, wheels: [{ x: 62, y: 76, r: 13 }, { x: 182, y: 76, r: 13 }], ws: { x: (w2[0] + w3[0]) / 2 - 3, y: (w2[1] + w3[1]) / 2 + 2 }, door: { x: (s.cab[0][0] + s.cab[3][0]) / 2 + 2, y: (s.lo + s.hi) / 2 + 2 }, hood: { x: 206, y: s.lo + 1 }, hl: [218, s.lo + 7.5], tl: [17.5, s.lo + 8] };
   }
-  const id = "side" + (++bloodN), smoke = sideSmoke; sideSmoke = "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-4 0 240 100" class="side-car" role="img" aria-label="${c.name}, side view"><ellipse cx="120" cy="92" rx="104" ry="5" fill="#000" opacity=".25"/><g id="${id}">${inner}</g>${bloodCover(id, blood)}${smoke}${farmer ? farmerSide(c.shape === "tractor" || c.shape === "monster" ? 130 : 128, poseOf(c)) : ""}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-4 0 240 100" class="side-car" role="img" aria-label="${c.name}, side view"><ellipse cx="120" cy="92" rx="104" ry="5" fill="#000" opacity=".25"/><g>${inner}</g>${sideDamage(g, d)}${farmer ? farmerSide(c.shape === "tractor" || c.shape === "monster" ? 130 : 128, poseOf(c)) : ""}</svg>`;
 }
