@@ -160,6 +160,15 @@ media or the answer type, rewrite it. Then ask: would a smart player still get i
 
 ## Lessons from the owner (newest first). Add every new piece of feedback here.
 
+- **2026-12-18 to 12-20 real data (1-6 players per question, weak evidence; 9 of 21 matched, 4 tied):** matched: dinner, roast marshmallows, watch movies,
+  Olive Garden, plastic bottles, Easter eggs, cash, Miley Cyrus. Off: Miley song "Wrecking Ball" 2 of 3 (my streams #1 Flowers 1); resolution **"exercise
+  more" 3 of 3** (my #1 "lose weight" 0); blue **blueberry 2** (my #1 sky 0); rainforest **monkey 2** (jaguar 1); doctor **surgeon 3** (pediatrician 1);
+  weekend **"go to church" 2** (sleep in 1); Valentine **flowers 3** (my #1 roses 0, so rank the plain word above the specific one); room **bedroom 4 of 6**
+  (kitchen 1). Ties: Selena Gomez, Stranger Things (Eleven 2 = Vecna 2), makeup brands (six brands once each), playground (tag 2 = four square 2). Misses:
+  "gym" (3) and "tv" (2) and "football" (3) are bare nouns of verb-phrase answers: **for "something you do" questions add the short noun as an alias**
+  ("gym" for "go to the gym", "tv" for "watch tv", "football" for "watch football"); "doctor" (3) is the category word typed alone. Pattern: the generic
+  or plural word beats the specific one (flowers, bedroom, blueberry), so list and rank the plain form first.
+
 - **2026-12-21 owner decisions:** (1) **Songs are now ranked by the most iconic song, with no "(Spotify streams)" bracket** (see "Song questions"
   above), because the most iconic hit beat the most-streamed one on every song question with real data. (2) **Two typos are now forgiven from 6
   letters** (it was 7), because "ceaser salad" for "caesar salad" was rejected: the game trims the category word and then compared the 6-letter
