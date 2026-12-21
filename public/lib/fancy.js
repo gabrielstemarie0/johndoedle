@@ -381,4 +381,11 @@ export default {
   q378: "Name a tangy or rich liquid topper poured over a bowl of lettuce",
   q379: "Name a fighter from the anime saga of seven glowing orbs and energy blasts",
   q380: "Name a see-through specter that drifts through attics and old mansions",
+  q381: "Name a track by the San Francisco arena-rock band fronted by Steve Perry (Spotify streams)",
+  q382: "Name something you pick up from a roadside convenience stop with pumps out front",
+  q383: "Name something you'd spot during a ceremony where two people promise forever",
+  q384: "Name a hero, foe or helper from the Nintendo saga of a green-clad swordsman and Hyrule",
+  q385: "Name a member of the fellowship, a foe or a bystander from Tolkien's Middle-earth",
+  q386: "Name something you'd see in a busy hub before a long trip by air",
+  q387: "Name an all-time great who traded punches inside a roped ring",
 };
