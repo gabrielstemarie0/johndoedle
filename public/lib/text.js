@@ -18,6 +18,17 @@ export function normalize(input, max = 40) {
   return s.slice(0, max);
 }
 
+// A looser form for matching: no spaces, and the common ways a plural or silent letter goes missing are smoothed out, so "rattle snake" =
+// "rattlesnake", "star war" = "star wars", "box" = "boxes", "berry" = "berries" (owner, Dec 21, 2026). Used only AFTER an exact match fails,
+// and a loose form shared by two DIFFERENT answers is never used.
+export function loose(k) {
+  return String(k || "").split(" ").map((w) => {
+    if (w.length > 3 && w.endsWith("ie")) w = w.slice(0, -2) + "y";
+    if (w.length > 3 && w.endsWith("e")) w = w.slice(0, -1);
+    return w;
+  }).join("");
+}
+
 // The "what is it" word of a question, taken from the plain prompt: "Name a type of soup" -> ["soup"], "Name a Taylor Swift song" ->
 // ["song"], "Name a Greek god or goddess" -> ["god", "goddess"]. Answers may include it ("chicken noodle soup", "Washington state"):
 // it is the category, not a clue. The modifiers (Taylor Swift, Greek, NBA) are NOT included, so they stay blocked if shown.

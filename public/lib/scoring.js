@@ -1,6 +1,6 @@
 // Scoring for John Doedle: the more people give the same answer, the more points it earns.
 // Used by the Cloudflare Worker (real scoring) and by the browser as an offline fallback.
-import { normalize, typoDistance, allowedTypos, suggestTypos, categoryHeads, promptWords } from "./text.js";
+import { normalize, loose, typoDistance, allowedTypos, suggestTypos, categoryHeads, promptWords } from "./text.js";
 
 // ---------- levels ----------
 // Krillion's points, flipped: the most common answer earns the most. `spaces` is how far the car drives
@@ -74,6 +74,12 @@ export function buildIndex(question, rows = []) {
     for (const a of aliases) alias.set(normalize(a), k);
   }
   for (const r of rows) if (!alias.has(r.key)) alias.set(r.key, r.key);
+  alias.loose = new Map(); // spaces / plural-insensitive spellings; two different answers sharing one are dropped
+  for (const [spelling, key] of alias) {
+    const l = loose(spelling);
+    if (!alias.loose.has(l)) alias.loose.set(l, key);
+    else if (alias.loose.get(l) !== key) alias.loose.set(l, null);
+  }
   alias.heads = categoryHeads(question.prompt); // "soup" for "Name a type of soup": "chicken noodle soup" counts as "chicken noodle"
   alias.strip = [...new Set([...alias.heads, ...promptWords(question.prompt)])]; // words that may be trimmed off the ends of an answer
   return alias;
@@ -119,6 +125,9 @@ export function resolveKey(index, raw) {
   if (index.has(k)) return index.get(k); // an exact answer from the list always wins
   const bare = withoutHeads(k, index.strip);
   if (bare !== k && index.has(bare)) return index.get(bare);
+  const lk = loose(k), lb = loose(bare);
+  if (index.loose.get(lk)) return index.loose.get(lk);
+  if (bare !== k && index.loose.get(lb)) return index.loose.get(lb);
   const hit = bestOf(nearest(index, k, allowedTypos(k.length)), bare !== k ? nearest(index, bare, allowedTypos(bare.length)) : null);
   return hit ? hit.key : null;
 }

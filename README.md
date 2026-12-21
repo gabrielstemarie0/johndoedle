@@ -79,7 +79,7 @@ submitted (the field shakes and the timer keeps running).
 Only answers on a question's list are accepted, so the only way to score nothing is to run out of time.
 1. The browser first rejects things that can't be an answer (symbols, gibberish with no vowels, a clue word from the question) and
    anything that isn't on the question's list: the box clears, the bar shakes, a small label says why, and the clock keeps running.
-2. The answer is normalised (case, punctuation, plurals) and matched against the question's answers and aliases. Typos are
+2. The answer is normalised (case, punctuation, plurals) and matched against the question's answers and aliases. Spaces are ignored and a missing plural is accepted ("rattle snake", "star war", "box" for boxes). Typos are
    forgiven: 1 edit for answers of 4-5 letters, 2 for 6+, none for 3 or fewer.
 3. The server repeats the same check (an unlisted answer returns `{"rejected":"notlisted"}`), finds the answer's fixed rank and
    level, and counts it once per player per question per day (`plays` table). No AI is used to judge answers any more.
