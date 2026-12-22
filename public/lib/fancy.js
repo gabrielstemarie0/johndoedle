@@ -388,4 +388,11 @@ export default {
   q385: "Name a member of the fellowship, a foe or a bystander from Tolkien's Middle-earth",
   q386: "Name something you'd see in a busy hub before a long trip by air",
   q387: "Name an all-time great who traded punches inside a roped ring",
+  q388: "Name the iconic hit from the five-octave diva who rules the winter season",
+  q389: "Name a film from the studio whose logo shows a boy fishing from a crescent moon",
+  q390: "Name a palm-fringed isle in the warm sea between Florida and South America",
+  q391: "Name a club from America's pastime that plays 162 games a year",
+  q392: "Name a weekly series where sleuths, lab techs and prosecutors hunt down wrongdoers",
+  q393: "Name a magical, mean or merry figure from the yuletide tales and songs",
+  q394: "Name a bulky household item that you sit on, sleep on or stack things on",
 };
