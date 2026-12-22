@@ -373,3 +373,8 @@ spellings as aliases (for example "ac/dc|acdc"), and aim for well over 38 answer
 - **Owner decisions, Dec 21, 2026 (matching):** the game now ignores spaces and accepts a missing plural when matching ("rattle snake" =
   "rattlesnake", "star war" = "star wars", "box" = "boxes", "berry" = "berries"), so NEVER add space-less or singular/plural aliases. (Two
   different answers that share one loose spelling are not merged.) And "today's" in the wording means the current star ranks #1 (rule 2).
+- (Dec 21 results, q367-q373, 2 to 6 players per question, weak evidence) Matched: smells like teen spirit 6, joker 6, dracula 5, phone 6, ford f-150 5.
+  Mismatches: **q373 jewelry:** necklace 5, my #1 ring 0 (players type the first thing they picture around the neck, so rank necklace first for
+  "piece of jewelry"). **q369 Chinese takeout:** orange chicken 2, my #1 fried rice 1 (tiny sample). **q372 pickup truck:** "ford" was typed 3 times
+  as a miss: for MODEL questions, add the bare brand as an alias of the clear #1 when the brand's best-known model is that #1 ("ford" -> ford f-150),
+  and say "model" in the wording. "nirvana" typed on a song question (2) is noise.
