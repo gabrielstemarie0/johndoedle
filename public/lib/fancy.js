@@ -395,4 +395,11 @@ export default {
   q392: "Name a weekly series where sleuths, lab techs and prosecutors hunt down wrongdoers",
   q393: "Name a magical, mean or merry figure from the yuletide tales and songs",
   q394: "Name a bulky household item that you sit on, sleep on or stack things on",
+  q395: "Name the iconic anthem from the late powerhouse vocalist of The Bodyguard soundtrack",
+  q396: "Name a swoon-worthy film you'd cuddle up with tissues to watch",
+  q397: "Name a menu item from the island nation famed for cherry blossoms and Mount Fuji",
+  q398: "Name a metropolis or resort town in the land of the tricolor, croissants and haute couture",
+  q399: "Name a hallowed fairway where the world's best swing for glory",
+  q400: "Name a hero, rival or sidekick from the blue-blur platformer saga by Sega",
+  q401: "Name a furry or human resident of the avenue where kids learn letters and numbers",
 };

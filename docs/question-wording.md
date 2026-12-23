@@ -378,3 +378,9 @@ spellings as aliases (for example "ac/dc|acdc"), and aim for well over 38 answer
   "piece of jewelry"). **q369 Chinese takeout:** orange chicken 2, my #1 fried rice 1 (tiny sample). **q372 pickup truck:** "ford" was typed 3 times
   as a miss: for MODEL questions, add the bare brand as an alias of the clear #1 when the brand's best-known model is that #1 ("ford" -> ford f-150),
   and say "model" in the wording. "nirvana" typed on a song question (2) is noise.
+- (Dec 22 results, q374-q380, 1 to 4 correct answers per question, weak evidence) Matched: dreams (q374), goku (q379), casper (q380). Mismatches:
+  **q375 famous robot:** c-3po 3, my #1 r2-d2 2 (a near tie: they are one pair, so either can lead). **q376 barbecue:** hot dogs 3 and s'mores 2, my #1
+  hamburgers 0. **q377 currency:** euro 2, my #1 us dollar 1 (the wording hinted at the world, so players typed the euro first). **q378 salad dressing:**
+  caesar 3, my #1 ranch 2. Misses (all 2 or more): "naruto" 4 (another franchise, noise), "money" 3, "ghost" 3, "food" 2, "et" 2 (all noise), "fire" 2 at a
+  barbecue (borderline; "grill" was already listed). Pattern: when a question has two or three equally obvious answers, real players split between them, so
+  the data cannot settle the order; do not read much into a 1 to 4 player day.
