@@ -384,3 +384,9 @@ spellings as aliases (for example "ac/dc|acdc"), and aim for well over 38 answer
   caesar 3, my #1 ranch 2. Misses (all 2 or more): "naruto" 4 (another franchise, noise), "money" 3, "ghost" 3, "food" 2, "et" 2 (all noise), "fire" 2 at a
   barbecue (borderline; "grill" was already listed). Pattern: when a question has two or three equally obvious answers, real players split between them, so
   the data cannot settle the order; do not read much into a 1 to 4 player day.
+- (Dec 23 results, q381-q387, 2 to 6 players per question, weak evidence) Matched: don't stop believin' (q381), gas (q382), muhammad ali (q387).
+  Mismatches: **q383 wedding:** rings 4, wedding dress 2, my #1 cake 0 (players type the object they picture first at the ceremony, so rank rings
+  above cake). **q384 Zelda character:** zelda 5, my #1 link 1 (when a franchise is named after a character, players type the TITLE name first, even
+  though the hero is someone else; rank the title name #1 on "character from <title>" questions). **q385 Lord of the Rings:** frodo baggins 2, my #1 gandalf 0.
+  **q386 airport:** luggage 3, planes 2, my #1 planes. Misses (2 each): "hotel california" on the Journey song question (noise, another band's song) and
+  "john" on the Lord of the Rings question (a bare first name, noise). Pattern: on "something at a place" questions, the most concrete object wins.

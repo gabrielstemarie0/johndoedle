@@ -402,4 +402,11 @@ export default {
   q399: "Name a hallowed fairway where the world's best swing for glory",
   q400: "Name a hero, rival or sidekick from the blue-blur platformer saga by Sega",
   q401: "Name a furry or human resident of the avenue where kids learn letters and numbers",
+  q402: "Name the iconic hit from the Paisley Park genius who changed his name to a symbol",
+  q403: "Name a staffer at a Scranton paper company in a mockumentary sitcom",
+  q404: "Name a favorite meal on the peninsula whose cooks love gochujang and tabletop grills",
+  q405: "Name a metropolis or town in the land of pretzels, bratwurst and the autobahn",
+  q406: "Name a creature that thrives at the frozen ends of the Earth",
+  q407: "Name an item you'd find after checking in for a night away from home",
+  q408: "Name a square on the tycoon game's loop where you buy streets, rails or utilities",
 };
