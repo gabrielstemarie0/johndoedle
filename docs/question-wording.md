@@ -390,3 +390,8 @@ spellings as aliases (for example "ac/dc|acdc"), and aim for well over 38 answer
   though the hero is someone else; rank the title name #1 on "character from <title>" questions). **q385 Lord of the Rings:** frodo baggins 2, my #1 gandalf 0.
   **q386 airport:** luggage 3, planes 2, my #1 planes. Misses (2 each): "hotel california" on the Journey song question (noise, another band's song) and
   "john" on the Lord of the Rings question (a bare first name, noise). Pattern: on "something at a place" questions, the most concrete object wins.
+- (Dec 24 results, q388-q394, 2 to 6 players per question, weak evidence) Matched: all i want for christmas is you 6 (q388), shrek 3, yankees 3, santa claus 4.
+  Mismatches: **q390 Caribbean island:** cuba 4, my #1 jamaica 1 (players picture the biggest island first; a tourist-vacation wording would favor
+  jamaica, a plain "island" wording favors cuba). **q392 crime drama:** criminal minds 2 and ncis 2, my #1 law & order 0 (a tie between recent
+  network shows; the long-running classics are not what younger players type). **q394 furniture:** bed 2, my #1 chair 1 (bed is the first piece of
+  furniture many players picture; rank bed first on "piece of furniture"). Only miss with 2+: "toy story" on the DreamWorks question (noise, wrong studio).

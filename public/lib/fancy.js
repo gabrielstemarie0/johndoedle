@@ -409,4 +409,11 @@ export default {
   q406: "Name a creature that thrives at the frozen ends of the Earth",
   q407: "Name an item you'd find after checking in for a night away from home",
   q408: "Name a square on the tycoon game's loop where you buy streets, rails or utilities",
+  q409: "Name the iconic hit from the falsetto-singing brothers of the disco era",
+  q410: "Name a ninja, rival or beast of the Hidden Leaf village saga",
+  q411: "Name a favorite from the land of smiles known for galangal, lemongrass and fiery chilies",
+  q412: "Name a coastal metropolis, surf town or desert outpost Down Under",
+  q413: "Name a role on a gridiron roster",
+  q414: "Name a thing for stashing or hauling stuff",
+  q415: "Name a champion of the comic universe that gave us Gotham and Metropolis",
 };
