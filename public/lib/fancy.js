@@ -416,4 +416,11 @@ export default {
   q413: "Name a role on a gridiron roster",
   q414: "Name a thing for stashing or hauling stuff",
   q415: "Name a champion of the comic universe that gave us Gotham and Metropolis",
+  q416: "Name the iconic hit from the flamboyant, spectacled piano knight of British pop",
+  q417: "Name a franchise from the league where the Stanley Cup is awarded",
+  q418: "Name a flaky or filled treat from a Parisian or Viennese bakery window",
+  q420: "Name a legendary skater who lit the lamp for a living",
+  q422: "Name a place south of the Rio Grande known for beaches, ruins or mariachi",
+  q419: "Name a legendary clotheshorse who struts down runways for a living",
+  q421: "Name a classic work of fiction that teachers assign for homework",
 };
