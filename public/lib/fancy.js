@@ -423,4 +423,11 @@ export default {
   q422: "Name a place south of the Rio Grande known for beaches, ruins or mariachi",
   q419: "Name a legendary clotheshorse who struts down runways for a living",
   q421: "Name a classic work of fiction that teachers assign for homework",
+  q423: "Name the iconic hit from the sightless soul genius who joined Motown as a kid",
+  q424: "Name a pedigree of galloper that a jockey or farrier would know by heart",
+  q425: "Name a barkeep's shaken or stirred creation",
+  q426: "Name a legendary voyager who charted the unknown and planted flags",
+  q427: "Name a legendary mind behind the lens who calls the shots",
+  q428: "Name a creepy star of the old-school Universal and Toho fright flicks",
+  q429: "Name a bottle uncorked at a vineyard tasting",
 };
