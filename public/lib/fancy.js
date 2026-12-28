@@ -430,4 +430,11 @@ export default {
   q427: "Name a legendary mind behind the lens who calls the shots",
   q428: "Name a creepy star of the old-school Universal and Toho fright flicks",
   q429: "Name a bottle uncorked at a vineyard tasting",
+  q430: "Name the iconic hit from the blonde-ambition pop queen of the MTV era",
+  q431: "Name a thing you'd spot on a ward where the sick get patched up",
+  q432: "Name a glossy periodical you'd flip through at the checkout line or dentist",
+  q433: "Name a sight under the striped canvas of a traveling spectacle",
+  q434: "Name a meal built on little white grains simmered, steamed or sizzled in a wok",
+  q435: "Name something in a hushed hall full of borrowable tales",
+  q436: "Name a fixture out back where the family relaxes in summer",
 };
