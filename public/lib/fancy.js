@@ -437,4 +437,11 @@ export default {
   q434: "Name a meal built on little white grains simmered, steamed or sizzled in a wok",
   q435: "Name something in a hushed hall full of borrowable tales",
   q436: "Name a fixture out back where the family relaxes in summer",
+  q437: "Name the iconic hit from the swivel-hipped monarch of Memphis and Graceland",
+  q438: "Name a syndicated panel series that fills the funnies page of the Sunday paper",
+  q439: "Name a catch hauled in by trawlers and plated at a raw bar",
+  q440: "Name a leafy snip from a windowsill pot, sprinkled on a dish at the finish",
+  q441: "Name a way to get across town without owning a ride",
+  q442: "Name a thing tossed in the blender for a thick, sippable breakfast",
+  q443: "Name a slab the butcher carves from a steer's side",
 };
