@@ -444,4 +444,11 @@ export default {
   q441: "Name a way to get across town without owning a ride",
   q442: "Name a thing tossed in the blender for a thick, sippable breakfast",
   q443: "Name a slab the butcher carves from a steer's side",
+  q444: "Name the iconic hit from the big-wigged country queen who lent her name to a theme park",
+  q445: "Name a creamy or chunky scoop-it-up bowl at the Super Bowl snack table",
+  q446: "Name a thing you grab hold of to carry, pull, swing or twist",
+  q447: "Name a drizzle or dollop piled on a griddle stack at brunch",
+  q448: "Name a crisp square or round that holds a slice of brie on a charcuterie spread",
+  q449: "Name a sight rolling down Main Street while onlookers wave from the curb",
+  q450: "Name a creme-filled, twist-lick-dunk sandwich biscuit's seasonal or limited variety",
 };
