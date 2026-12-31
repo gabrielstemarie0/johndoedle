@@ -451,4 +451,11 @@ export default {
   q448: "Name a crisp square or round that holds a slice of brie on a charcuterie spread",
   q449: "Name a sight rolling down Main Street while onlookers wave from the curb",
   q450: "Name a creme-filled, twist-lick-dunk sandwich biscuit's seasonal or limited variety",
+  q451: "Name the iconic hit from the deep-voiced outlaw troubadour married to June Carter",
+  q452: "Name a thing tucked away in the bedroom's built-in wardrobe nook",
+  q453: "Name a filling wrapped in a big warm blanket at a fast-casual counter south of the border",
+  q454: "Name a pattern of sky lights that the ancients connected into pictures",
+  q455: "Name a thing stowed in the coldest drawer of the kitchen",
+  q456: "Name a layer you zip, button and toggle before stepping out into the cold",
+  q457: "Name a quick bite handed out of a cart or truck window on a busy sidewalk",
 };
