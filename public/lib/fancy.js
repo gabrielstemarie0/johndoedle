@@ -458,4 +458,11 @@ export default {
   q455: "Name a thing stowed in the coldest drawer of the kitchen",
   q456: "Name a layer you zip, button and toggle before stepping out into the cold",
   q457: "Name a quick bite handed out of a cart or truck window on a busy sidewalk",
+  q458: "Name the iconic hit from the Swedish quartet that conquered Europe with a 1974 Eurovision win",
+  q459: "Name a thing that makes your ears ring",
+  q460: "Name a thing that grabs your fingers and won't let go",
+  q461: "Name a thing that makes your mouth burn and your tears flow",
+  q462: "Name a thing that bobs along on top of a lake",
+  q463: "Name a thing stashed in the hidden pouch stitched into your trousers",
+  q464: "Name a slurpable strand eaten with chopsticks across East Asia",
 };
