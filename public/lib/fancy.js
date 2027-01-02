@@ -465,4 +465,11 @@ export default {
   q462: "Name a thing that bobs along on top of a lake",
   q463: "Name a thing stashed in the hidden pouch stitched into your trousers",
   q464: "Name a slurpable strand eaten with chopsticks across East Asia",
+  q465: "Name the iconic hit from the dreadlocked Kingston bard who made Jamaica's rhythm a global phenomenon",
+  q466: "Name a thing in the shade a traffic signal flashes before it turns red",
+  q467: "Name a plate from the spice-laden kitchens of the land of the Taj Mahal and the Ganges",
+  q468: "Name a thing that gives gently beneath your fingertips, without any rough edges",
+  q469: "Name a big-screen series that keeps getting sequels, prequels and reboots",
+  q470: "Name a topping that gets ladled over noodles in an Italian kitchen",
+  q471: "Name a legendary woman who ruled her arena and became a household name across sports",
 };
